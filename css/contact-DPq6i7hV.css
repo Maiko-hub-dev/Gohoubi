@@ -23,13 +23,33 @@
 }
 .contact-view__inner.view {
   height: inherit;
+  position: relative;
+}
+.contact-view__inner.view::before {
+  content: "";
+  display: block;
+  padding-top: 59.91%;
+}
+@media screen and (min-width: 768px) {
+  .contact-view__inner.view::before {
+    padding-top: 50%;
+  }
 }
 .contact-view__inner.view picture {
   height: inherit;
 }
 
 .contact-view__inner.view img {
-  height: inherit;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  margin: 0 auto;
+  opacity: 0.6;
+  object-fit: cover;
 }
 @media screen and (min-width: 768px) {
   .contact-view__inner.view img {
@@ -779,7 +799,9 @@
 }
 
 /* テキストと枠の配置 */
+/* チェックボックスの位置の基準 */
 .contact__form--check .wpcf7-list-item-label {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -787,8 +809,8 @@
 
 /* チェックボックスの枠 */
 .contact__form--check .wpcf7-list-item-label::before {
-  display: block;
   content: "";
+  display: block;
   width: 0.875rem;
   height: 0.875rem;
   flex-shrink: 0;
@@ -796,11 +818,26 @@
   border: 1px solid #c7b757;
 }
 
-/* チェックされた状態 */
-.contact__form--check input[type="checkbox"]:checked + .wpcf7-list-item-label::before {
-  background-color: #c7b757;
+/* チェックマーク */
+.contact__form--check .wpcf7-list-item-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.3125rem;
+  width: 0.3125rem;
+  height: 0.5625rem;
+  box-sizing: border-box;
+  border-right: 2px solid #c7b757;
+  border-bottom: 2px solid #c7b757;
+  transform: translateY(-60%) rotate(45deg);
+  opacity: 0;
+  pointer-events: none;
 }
 
+/* チェックされたときに ✓ を表示 */
+.contact__form--check input[type="checkbox"]:checked + .wpcf7-list-item-label::after {
+  opacity: 1;
+}
 /* キーボード操作時のフォーカス */
 .contact__form--check input[type="checkbox"]:focus-visible + .wpcf7-list-item-label::before {
   outline: 2px solid #c7b757;
@@ -1075,24 +1112,12 @@
   box-sizing: border-box;
   border: 1px solid #c7b757;
 }
-
-/* チェックマーク */
-.contact__form--privacy .check-box::after {
-  content: "";
-  position: absolute;
-  top: 0.125rem;
-  left: 0.3125rem;
-  width: 0.3125rem;
-  height: 0.5625rem;
-  border-right: 2px solid #c7b757;
-  border-bottom: 2px solid #c7b757;
-  transform: rotate(45deg);
-  opacity: 0;
-}
-
-/* チェックしたときに表示 */
-.contact__form--privacy input[type="checkbox"]:checked + .check-box::after {
-  opacity: 1;
+/* プライバシーポリシーに同意したときに ✓ を表示 */
+.contact__privacy input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='%23c7b757' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 0.8125rem 0.8125rem;
 }
 
 /* キーボード操作時 */
@@ -1127,7 +1152,22 @@
     line-height: 2;
   }
 }
-/* エラーメッセージがあるときだけ矢印を移動 */
-.contact__form--selectbox:has(.wpcf7-not-valid-tip) .select-box-arrow {
-  top: 40%;
+/* セレクトボックスのエラーメッセージを非表示 */
+/* 各入力欄のエラーメッセージを非表示 */
+.wpcf7 .wpcf7-not-valid-tip {
+  display: none;
+}
+
+/* エラーのある入力欄は赤枠にする */
+.wpcf7 input.wpcf7-not-valid,
+.wpcf7 select.wpcf7-not-valid,
+.wpcf7 textarea.wpcf7-not-valid {
+  border-color: #c03;
+}
+[data-contact-error] .wpcf7-form-control.is-contact-missing,
+[data-contact-error] .contact__privacy input.is-contact-missing {
+  background-color: #c9470033;
+}
+[data-contact-error] .is-contact-missing {
+  background-color: #c9470033;
 }

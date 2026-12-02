@@ -3,17 +3,20 @@
 
     <div class="first-view js-first-view corner-view is-visible">
         <div class="first-view__inner view corner-view__inner">
-            
-        </div>
+          <picture>
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/blog03@2x.jpg")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image/blog03@2x.jpg")); ?>" alt="" />
+          </picture>
+       
 
         <div class="view__title diving-title corner-title">
             <h1 class="corner-title__main">コーナー紹介</h1>
         </div>
-
+       </div>
+      </div>
         <?php breadcrumbs(); ?>
-    </div>
    <!-- パンくずリスト -->
-          <section class="corner">
+      <section class="corner">
         <div class="corner__inner inner inner--corner">
           <div class="corner__container">
             <div class="corner__head">

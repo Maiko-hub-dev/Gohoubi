@@ -16,7 +16,9 @@
                     <span class="contact__description contact__time">営業時間:10:30-22:00</span>
                     <span class="contact__description contact__time">定休日:毎週火曜日</span>
                   </div>
-                  <div class="contact__map"></div>
+                  <div class="contact__map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3256.999046786799!2d139.13915710811582!3d37.85728266047358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1796184391091!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                  </div>
                 </div>
               </div>
               <div class="contact__btns">

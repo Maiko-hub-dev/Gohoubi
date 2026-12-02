@@ -16,6 +16,7 @@
       <!-- パンくずリスト -->
        
       <!-- 本文 -->
+    <div data-contact-error>
    
       <div class="contact-list__inner inner-datail">
           <div class="contact__types-illust"></div>
@@ -30,12 +31,12 @@
                 <div class="contact__form--item">
                   <label for="name">お名前<span>必須</span> </label>
 
-                  <input type="text" id="name" name="name" placeholder="沖縄&nbsp;太郎" />
+                  <input type="text" id="name" name="your-name" />
                 </div>
                 <!-- メールアドレス -->
                 <div class="contact__form--item">
                   <label for="email">メールアドレス<span>必須</span> </label>
-                  <input type="email" id="email" name="email" placeholder="aaa000@ggmail.com" />
+                  <input type="email" id="email" name="email" />
                 </div>
 
                 <!-- telnumber -->
@@ -135,6 +136,7 @@
           </div>
         </div>
       </div>
-
+	 
+     </div>
 </main>
 <?php get_footer(); ?>

@@ -1,5 +1,48 @@
 @charset "UTF-8";
 
+.first-view.corner-view {
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+.first-view__inner.corner-view__inner {
+  height: inherit;
+}
+.first-view.corner-view::before {
+  content: "";
+  display: block;
+  padding-top: 59.91%;
+}
+
+@media screen and (min-width: 768px) {
+  .corner-view__inner.view::before {
+    padding-top: 50%;
+  }
+}
+.corner-view__inner.view picture {
+  height: inherit;
+}
+
+.corner-view__inner.view img {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  margin: 0 auto;
+  opacity: 0.6;
+  object-fit: cover;
+}
+
+@media screen and (min-width: 768px) {
+  .corner-view__inner.view img {
+    height: 80%;
+    object-fit: contain;
+  }
+}
+
 @media screen and (min-width: 768px) {
   .corner-type {
     width: 75;

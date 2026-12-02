@@ -379,24 +379,26 @@ function breadcrumbs()
 }
 // お問い合わせページの挙動
 function buffe_contact_scripts() {
-    if (is_page('contact')) {
+    if ( is_page( array( 'contact', 'contact-error' ) ) ) {
         wp_enqueue_script(
             'contact-js',
-            get_theme_file_uri('/js/contact.js'),
+            get_theme_file_uri( '/js/contact-DPq6i7hV.js' ),
             array(),
             '1.0.0',
             true
         );
-         wp_add_inline_script(
+
+        wp_add_inline_script(
             'contact-js',
-            'const contactUrls = ' . wp_json_encode([
-                'error'  => home_url('/contact-error/'),
-                'thanks' => home_url('/contact-thanks/'),
-            ]) . ';',
+            'const contactUrls = ' . wp_json_encode( array(
+                'error'  => home_url( '/contact-error/' ),
+                'thanks' => home_url( '/contact-thanks/' ),
+            ) ) . ';',
             'before'
         );
     }
 }
+
 add_action('wp_enqueue_scripts', 'buffe_contact_scripts');
 function gohoubi_course_archive_query(WP_Query $query): void {
     if (is_admin() || !$query->is_main_query()) {

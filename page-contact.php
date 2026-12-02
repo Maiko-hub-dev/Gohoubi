@@ -13,6 +13,11 @@
          </div>
         <?php breadcrumbs(); ?>
      </div>
-	<?php echo do_shortcode('[contact-form-7 id="a9ecf88"  title="お問い合わせ"]'); ?>
+     <div
+          data-contact-form
+          data-error-url="<?php echo esc_url( home_url( '/contact-error/' ) ); ?>"
+        >
+	  <?php echo do_shortcode('[contact-form-7 id="a9ecf88"  title="お問い合わせ"]'); ?>
+     </div>
 </main>
 <?php get_footer(); ?>

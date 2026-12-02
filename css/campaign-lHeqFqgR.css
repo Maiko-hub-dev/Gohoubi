@@ -238,18 +238,6 @@ body.single-campaign .header__inner {
   transition: background-color 0.3s ease;
 }
 
-.header__skelto {
-  display: block;
-  height: 5rem;
-}
-
-@media screen and (min-width: 768px) {
-  .header__skelto {
-    height: inherit;
-    padding: 1.25rem 0 0.5rem;
-  }
-}
-
 .header__link {
   display: block;
   width: 6.375rem;
@@ -1215,7 +1203,6 @@ body.is-loaded .sp-nav {
 .slide__block-title {
   display: inline-block;
   color: #c7b757;
-  border: #408f95 solid 1px;
   padding: 0.25rem;
   line-height: 1.8333;
   font-size: 0.75rem;
@@ -2360,33 +2347,6 @@ body.is-loaded .sp-nav {
     max-width: 100%;
     aspect-ratio: 333/447;
     height: 447px;
-    /* overflow: visible; */
-  }
-}
-
-.blog__card:hover {
-  animation: shake 0.5s infinite;
-}
-
-@keyframes shake {
-  0% {
-    transform: translate(0);
-  }
-
-  25% {
-    transform: translate(-4px);
-  }
-
-  50% {
-    transform: translate(4px);
-  }
-
-  75% {
-    transform: translate(-4px);
-  }
-
-  to {
-    transform: translate(0);
   }
 }
 
@@ -3521,7 +3481,12 @@ body.is-loaded .sp-nav {
 .campaign-types__cards a {
   display: block;
   box-shadow: 2px 2px 8px #00000040;
-  padding: 0.25rem 0.75rem;
+  padding: 0.5rem 1rem 1.65rem 1rem;
+}
+@media screen and (min-width: 768px) {
+  .campaign-types__cards a {
+    padding: 0.5rem 1rem 1rem 1.5rem;
+  }
 }
 .campaign-type__card {
   aspect-ratio: 280 /336;
@@ -3551,134 +3516,116 @@ body.is-loaded .sp-nav {
 
 @media screen and (min-width: 768px) {
   .campaign-type__card a {
-    padding: 0.5rem 1.5rem 1rem 1.25rem;
+    padding: 0.5rem 1.5rem 1rem 1.5rem;
     max-width: 520px;
     overflow: visible;
   }
 }
 
 .campaign-type__card:not(:first-child) {
-  width: 100%;
   margin-top: 2.5rem;
-  max-width: 600px;
 }
 
 @media screen and (min-width: 768px) {
   .campaign-type__card:not(:first-child) {
     max-width: initial;
     margin-top: 0;
-    padding: 0.5rem 1rem 1rem 1.65rem;
+    padding: 0.5rem 1rem 1rem 1.5rem;
   }
 }
 
 .campaign-type__card:hover {
   opacity: 0.9;
 }
-
 .campaign-type__tablist {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(86px, 115px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 1rem;
-  justify-content: center;
+  margin: 2rem 0;
   padding: 0;
+  list-style: none;
 }
-@media screen and (min-width: 768px) {
-  .campaign-type__tablist {
-    display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
-  }
-}
-.campaign__tabAll {
-  display: inline-block;
-  text-transform: uppercase;
-  color: #fff;
-  background-color: #c7b757;
-  transition: ease 0.3s;
-  padding: 0.125rem 0.75rem;
-  line-height: 1.8333;
-  font-size: 0.75rem;
-  font-family:
-    Noto Sans JP,
-    sans-serif;
-  width: 6.75rem;
-  white-space: nowrap;
+
+.campaign-type__tablist > li {
+  box-sizing: border-box;
   border: 1px solid #c7b757;
-  text-align: center;
-  cursor: pointer;
-}
-
-.campaign__tabAll:hover {
   color: #c7b757;
-  background-color: #fff;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.8333;
+  white-space: nowrap;
 }
 
-.campaign__tabAll a {
+.campaign-type__tablist > li > a,
+.campaign-type__tablist > li > .is-active {
   display: block;
   color: inherit;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
 }
 
+/* 先頭の「ALL」タブ */
+.campaign-type__tablist > li:first-child {
+  width: 6.75rem;
+  color: #fff;
+  background-color: #c7b757;
+  text-align: center;
+  text-transform: uppercase;
+}
 @media screen and (min-width: 768px) {
-  .campaign__tabAll {
-    padding: 0.35rem 1rem;
+  .campaign-type__tablist > li:first-child {
+    padding: 0.25rem 1rem;
     margin-top: 1rem;
     margin-left: 0;
     min-width: 7.25rem;
   }
 }
-
-.campaign__type-content {
-  display: inline-block;
-  color: #333333;
-  padding: 0.35rem 0.75rem;
-  line-height: 1.8333;
-  font-size: 0.75rem;
-  font-family:
-    Noto Sans JP,
-    sans-serif;
-  transition: ease 0.3s;
-  overflow-wrap: anywhere;
-  border: #c7b757 solid 1px;
-  min-width: 80px;
-}
-@media screen and (min-width: 768px) {
-  .campaign__type-content {
-    min-width: 86px;
-  }
-}
-.campaign__type-content a {
-  display: block;
-  color: inherit;
-  padding: 0.25rem 0.45rem;
+.campaign-type__tablist > li:first-child > a,
+.campaign-type__tablist > li:first-child > .is-active {
+  padding: 0.125rem 0.75rem;
 }
 
+.campaign-type__tablist > li:first-child > a:hover,
+.campaign-type__tablist > li:first-child > a:focus-visible {
+  color: #c7b757;
+  background-color: #fff;
+}
+
+/* 2番目以降のターム別タブ */
+.campaign-type__tablist > li:not(:first-child) {
+  width: fit-content;
+  min-width: 7.25rem;
+  text-align: center;
+}
+
+.campaign-type__tablist > li:not(:first-child) > a,
+.campaign-type__tablist > li:not(:first-child) > .is-active {
+  padding: 0.125rem 0.5rem;
+}
+
+/* ホバー・キーボードフォーカス・選択中 */
+.campaign-type__tablist > li:not(:first-child) > a:hover,
+.campaign-type__tablist > li:not(:first-child) > a:focus-visible,
+.campaign-type__tablist > li:not(:first-child) > .is-active {
+  color: #fff;
+  background-color: #c7b757;
+}
+
 @media screen and (min-width: 768px) {
-  .campaign__type-content {
+  .campaign-type__tablist > li:not(:first-child) {
+    margin-top: 1rem;
+    margin-left: 0.45rem;
     text-align: center;
   }
 
-  .campaign__type-content a {
-    font-family:
-      Noto Sans JP,
-      sans-serif;
-    display: block;
-    color: inherit;
-    padding: 0.35rem 0.5rem;
+  .campaign-type__tablist > li:not(:first-child) > a,
+  .campaign-type__tablist > li:not(:first-child) > .is-active {
+    padding-block: 0.35rem;
   }
 }
-
-.campaign__type-content:hover {
-  opacity: 0.9;
-}
-.campaign__type-content span {
-  font-size: 0.75rem;
-}
-.campaign__tabAll:hover {
-  color: #c7b757;
-  background-color: #fff;
-  opacity: 0.9;
-}
-
 .campaign-types__image {
   display: block;
   display: flex;
@@ -3808,17 +3755,33 @@ body.is-loaded .sp-nav {
 
 .campaign-view__inner.view {
   height: inherit;
+  position: relative;
+  width: 100%;
 }
 
+.campaign-view__inner.view::before {
+  content: "";
+  display: block;
+  padding-top: 59.91%;
+}
+@media screen and (min-width: 768px) {
+  .campaign-view__inner.view::before {
+    padding-top: 50%;
+  }
+}
 .campaign-view__inner.view picture {
   height: inherit;
-  width: 80%;
 }
 
 .campaign-view__inner.view img {
-  height: inherit;
+  /* height: inherit; */
   display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 80%;
+  height: 100%;
+  transform: translate(-50%, -50%);
   margin: 0 auto;
   opacity: 0.6;
   object-fit: cover;
@@ -3826,7 +3789,8 @@ body.is-loaded .sp-nav {
 
 @media screen and (min-width: 768px) {
   .campaign-view__inner.view img {
-    height: 100%;
+    height: 80%;
+    object-fit: contain;
   }
 }
 

@@ -226,7 +226,7 @@ body.is-loaded .header__inner {
 @media screen and (min-width: 768px) {
   .header__skelto {
     height: inherit;
-    padding: 1.25rem 0 0.5rem;
+    padding: 0rem 0 0.5rem;
   }
 }
 .header__link {

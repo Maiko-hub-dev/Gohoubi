@@ -4873,3 +4873,71 @@ jQuery(function (e) {
     }
   });
 });
+
+(() => {
+  const animationInterval = 500;
+  const scrollOffset = 50;
+
+  function playRandomAnimation(container) {
+    const remainingChildren = Array.from(container.children);
+
+    if (remainingChildren.length === 0) {
+      return;
+    }
+
+    container.classList.add("play");
+
+    function showNextChild() {
+      const randomIndex = Math.floor(Math.random() * remainingChildren.length);
+      const [child] = remainingChildren.splice(randomIndex, 1);
+
+      child.classList.add("fadeUp");
+
+      if (remainingChildren.length > 0) {
+        window.setTimeout(showNextChild, animationInterval);
+      } else {
+        container.classList.remove("play");
+      }
+    }
+
+    showNextChild();
+  }
+
+  function initRandomAnimations() {
+    document.querySelectorAll(".randomBox").forEach(playRandomAnimation);
+
+    const pendingContainers = new Set(document.querySelectorAll(".randomScroll"));
+
+    if (pendingContainers.size === 0) {
+      return;
+    }
+
+    function checkScrollPosition() {
+      const triggerPosition = window.innerHeight + scrollOffset;
+
+      for (const container of pendingContainers) {
+        if (container.getBoundingClientRect().top <= triggerPosition) {
+          pendingContainers.delete(container);
+          playRandomAnimation(container);
+        }
+      }
+
+      if (pendingContainers.size === 0) {
+        window.removeEventListener("scroll", checkScrollPosition);
+        window.removeEventListener("resize", checkScrollPosition);
+      }
+    }
+
+    window.addEventListener("scroll", checkScrollPosition, { passive: true });
+    window.addEventListener("resize", checkScrollPosition);
+
+    // 最初から画面内にある要素も表示する
+    checkScrollPosition();
+  }
+
+  if (document.readyState === "complete") {
+    initRandomAnimations();
+  } else {
+    window.addEventListener("load", initRandomAnimations, { once: true });
+  }
+})();

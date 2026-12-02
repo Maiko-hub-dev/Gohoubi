@@ -18,81 +18,60 @@
       <!-- コンテンツ部分 -->
         <div class="campaign-type__wrapper">
             <!-- カテゴリー一覧 -->
-<ul class="campaign-type__tablist">
-  <!-- ALL -->
-  <li class="campaign-list__inner inner-datail campaign-type__inner">
-    <?php if (is_post_type_archive('campaign')) : ?>
-      <span
-        class="campaign__type-content is-active"
-        aria-current="page">
-        all
-      </span>
-    <?php else : ?>
-      <a
-        href="<?php echo esc_url(get_post_type_archive_link('campaign')); ?>"
-        class="campaign__type-content">
-        all
-      </a>
-    <?php endif; ?>
-  </li>
+<?php
+$taxonomy = 'campaign_category';
 
-  <!-- ターム別タブ -->
-  <?php
-  $taxonomy = 'campaign_category';
-
-  $campaign_terms = [
+$campaign_terms = [
     'anniversary' => '記念日',
     'pointcard'   => 'ポイント企画',
     'birthday'    => '誕生日祝い',
     'child-lucky' => 'お子様連れの方',
-  ];
+];
 
-  foreach ($campaign_terms as $slug => $label) :
-    $term = get_term_by('slug', $slug, $taxonomy);
+$archive_url = get_post_type_archive_link('campaign');
+?>
 
-    if (!$term) {
-      continue;
-    }
-
-    $term_link = get_term_link($term);
-
-    if (is_wp_error($term_link)) {
-      continue;
-    }
-
-    $is_current = is_tax($taxonomy, $slug);
-  ?>
-    <li class="campaign-list__inner inner-datail campaign-type__inner">
-      <?php if ($is_current) : ?>
-        <span
-          class="campaign__type-content is-active"
-          aria-current="page">
-          <?php echo esc_html($label); ?>
-        </span>
-      <?php else : ?>
-        <a
-          href="<?php echo esc_url($term_link); ?>"
-          class="campaign__type-content">
-          <?php echo esc_html($label); ?>
-        </a>
-      <?php endif; ?>
+<ul class="campaign-type__tablist">
+    <li>
+        <?php if (is_post_type_archive('campaign')) : ?>
+            <span class="is-active" aria-current="page">ALL</span>
+        <?php elseif ($archive_url) : ?>
+            <a href="<?php echo esc_url($archive_url); ?>">ALL</a>
+        <?php endif; ?>
     </li>
-  <?php endforeach; ?>
+
+    <?php foreach ($campaign_terms as $slug => $label) : ?>
+        <?php
+        $term = get_term_by('slug', $slug, $taxonomy);
+
+        if (!$term) {
+            continue;
+        }
+
+        $term_url = get_term_link($term);
+
+        if (is_wp_error($term_url)) {
+            continue;
+        }
+        ?>
+        <li>
+            <?php if (is_tax($taxonomy, $slug)) : ?>
+                <span class="is-active" aria-current="page">
+                    <?php echo esc_html($label); ?>
+                </span>
+            <?php else : ?>
+                <a href="<?php echo esc_url($term_url); ?>">
+                    <?php echo esc_html($label); ?>
+                </a>
+            <?php endif; ?>
+        </li>
+    <?php endforeach; ?>
 </ul>
           <div class="">
-       <!-- ここからサブループ -->
-        <?php
-          $args = [
-              "post_type" => "campaign",
-              "posts_per_page" => 6,
-              'post_status'    => 'publish',
-          ];
-          $the_query = new WP_Query($args);
-          ?>
-          <?php if ($the_query->have_posts()) : ?>
-            <div class="campaign-types__cards">
+      <?php if (have_posts()) : ?>
+        <div class="campaign-types__cards">
+              <?php while (have_posts()) : the_post(); ?>
 
-            <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
              <a href="<?php the_permalink(); ?>" class="campaign-type__card">
              
                   <div class="campaign-types__image">

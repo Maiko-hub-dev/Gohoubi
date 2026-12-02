@@ -215,16 +215,7 @@ body.is-loaded .header__inner {
 .header.js-header {
   transition: background-color 0.3s ease;
 }
-.header__skelto {
-  display: block;
-  height: 5rem;
-}
-@media screen and (min-width: 768px) {
-  .header__skelto {
-    height: inherit;
-    padding: 1.25rem 0 0.5rem;
-  }
-}
+
 .header__link {
   display: block;
   width: 6.375rem;
@@ -572,7 +563,6 @@ body.is-loaded .header__inner {
 .slide__block-title {
   display: inline-block;
   color: #c7b757;
-  border: #408f95 solid 1px;
   padding: 0.25rem;
   line-height: 1.8333;
   font-size: 0.75rem;
@@ -2920,11 +2910,30 @@ body.is-loaded .header__inner {
   height: inherit;
   position: relative;
 }
+.voice-view__inner.view::before {
+  content: "";
+  display: block;
+  padding-top: 59.91%;
+}
+@media screen and (min-width: 768px) {
+  .voice-view__inner.view::before {
+    padding-top: 50%;
+  }
+}
 .voice-view__inner.view picture {
   height: inherit;
 }
 .voice-view__inner.view img {
-  height: inherit;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  margin: 0 auto;
+  opacity: 0.6;
+  object-fit: cover;
 }
 @media screen and (min-width: 768px) {
   .voice-view__inner.view img {
@@ -2937,7 +2946,7 @@ body.is-loaded .header__inner {
   position: absolute;
   left: 10%;
   top: 65%;
-  transform: translate(-10%, 65%);
+  transform: translate(-10%, -65%);
 }
 @media screen and (min-width: 768px) {
   .voice-title.view__title {

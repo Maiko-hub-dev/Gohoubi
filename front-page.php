@@ -6,8 +6,8 @@
             <div class="swiper-wrapper view__wrapper">
               <div class="swiper-slide">
                 <picture>
-                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/images-webp/first-view03@2x.webp")); ?>" />
-                  <img src="<?php echo esc_url(get_theme_file_uri("/images-webp/first-view03@2x.webp")); ?>" alt="美味しそうな焼肉が網に乗っている" />
+                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/silver-plate@2x.jpg")); ?>" />
+                  <img src="<?php echo esc_url(get_theme_file_uri("/image/silver-plate@2x.jpg")); ?>" alt="美味しそうな焼肉が網に乗っている" />
                 </picture>
               </div>
               <div class="swiper-slide">
@@ -18,8 +18,8 @@
               </div>
               <div class="swiper-slide">
                 <picture>
-                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/images-webp/course03.webp")); ?>" />
-                  <img src="<?php echo esc_url(get_theme_file_uri("/images-webp/course03.webp")); ?>" alt="プレミアムなお肉" />
+                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/premium-meet@2x.jpg")); ?>" />
+                  <img src="<?php echo esc_url(get_theme_file_uri("/image/premium-meet@2x.jpg")); ?>" alt="プレミアムなお肉" />
                 </picture>
               </div>
               <div class="swiper-slide">
@@ -66,7 +66,7 @@
     <?php $campaign_query->the_post(); ?>
 
     <a
-      href="<?php echo esc_url(get_post_type_archive_link('campaign')); ?>"
+      href="<?php echo esc_url(get_permalink()); ?>"
       class="swiper-slide slide-content campaign__swiper-slide"
     >
       <?php if (has_post_thumbnail()) : ?>
@@ -162,7 +162,7 @@
       </div></div>
         </div>
       </section>
-<section class="course">
+<section class="course__sec">
   <div class="course__inner inner inner--course">
     <div class="course__wrapper">
 

@@ -109,7 +109,7 @@ $blog_url = $posts_page_id
     </div>
 </div>
 <div class="footer__copyrights">
-    <p class="footer__copyright-txt"><span class="footer__sub">Copyright&nbsp;</span><span class="footer__sub">&copy; <?php echo wp_date("Y");?></span><span class="footer__sub footer__sub-sub">&nbsp;CodeUps LLC.</span><span class="footer__sub footer__sub-sub">&nbsp;All Rights Reserved.</span></p>
+    <p class="footer__copyright-txt"><span class="footer__sub">Copyright&nbsp;</span><span class="footer__sub">&copy; <?php echo wp_date("Y");?></span><span class="footer__sub footer__sub-sub">&nbsp;Gohoubi buffe.</span><span class="footer__sub footer__sub-sub">&nbsp;All Rights Reserved.</span></p>
 </div>
 </footer>
 <?php wp_footer(); ?>

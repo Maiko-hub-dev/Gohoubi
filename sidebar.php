@@ -5,8 +5,8 @@
 
   <h2 class="sidebar__title">
     <img
-      src="<?php echo esc_url(get_theme_file_uri('/images/common/whale.png')); ?>"
-      alt="くじらのイラスト"
+      src="<?php echo esc_url(get_theme_file_uri('/image/cat@2x.png')); ?>"
+      alt="猫のイラスト"
     />
     <span class="sidebar__title--text">人気記事</span>
   </h2>
@@ -83,7 +83,7 @@
     <div class="aside__box">
     <h2 class="sidebar__title">
         <img
-        src="<?php echo esc_url(get_theme_file_uri('/images/common/whale.png')); ?>"
+        src="<?php echo esc_url(get_theme_file_uri('/image/cat@2x.png')); ?>"
         alt="くじらのイラスト"
         />
         <span class="sidebar__title--text">口コミ</span>
@@ -177,7 +177,7 @@
     <div class="aside__box aside__box--campaign">
     <h2 class="sidebar__title">
         <img
-        src="<?php echo esc_url(get_theme_file_uri('/images/common/whale.png')); ?>"
+        src="<?php echo esc_url(get_theme_file_uri('/image/cat@2x.png')); ?>"
         alt="くじらのイラスト"
         class="aside__img"
         />
@@ -266,8 +266,8 @@
         <div class="aside__box">
         <h2 class="sidebar__title">
             <img
-            src="<?php echo esc_url(get_theme_file_uri('/images/common/whale.png')); ?>"
-            alt="くじらのイラスト"
+            src="<?php echo esc_url(get_theme_file_uri('/image/cat@2x.png')); ?>"
+            alt="猫のイラスト"
             />
             <span class="sidebar__title--text">アーカイブ</span>
         </h2>
