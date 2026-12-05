@@ -1,31 +1,31 @@
 <?php get_header(); ?>
-<main>
+<main class="home">
       <div class="first-view js-first-view">
         <div class="first-view__inner view">
           <div class="swiper view__swiper">
             <div class="swiper-wrapper view__wrapper">
               <div class="swiper-slide">
                 <picture>
-                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/silver-plate@2x.jpg")); ?>" />
-                  <img src="<?php echo esc_url(get_theme_file_uri("/image/silver-plate@2x.jpg")); ?>" alt="美味しそうな焼肉が網に乗っている" />
+                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/silver-plate.webp")); ?>" />
+                  <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/silver-plate.webp")); ?>" alt="美味しそうな焼肉が網に乗っている" />
                 </picture>
               </div>
               <div class="swiper-slide">
                 <picture>
-                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/restaurants@2x.jpg")); ?>" />
-                  <img src="<?php echo esc_url(get_theme_file_uri("/image/restaurants@2x.jpg")); ?>" alt="レストラン" />
+                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/restaurants.webp")); ?>" />
+                  <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/restaurants.webp")); ?>" alt="レストラン" />
                 </picture>
               </div>
               <div class="swiper-slide">
                 <picture>
-                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/premium-meet@2x.jpg")); ?>" />
-                  <img src="<?php echo esc_url(get_theme_file_uri("/image/premium-meet@2x.jpg")); ?>" alt="プレミアムなお肉" />
+                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/premium-meet.webp")); ?>" />
+                  <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/premium-meet.webp")); ?>" alt="プレミアムなお肉" />
                 </picture>
               </div>
               <div class="swiper-slide">
                 <picture>
-                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/images-webp/campaign01@2x.webp")); ?>" />
-                  <img src="<?php echo esc_url(get_theme_file_uri("/images-webp/campaign01@2x.webp")); ?>" alt="ようこそ" />
+                  <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/campaign00.webp")); ?>" />
+                  <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/campaign00.webp")); ?>" alt="ようこそ" />
                 </picture>
               </div>
             </div>
@@ -41,8 +41,8 @@
           <div class="campaign__container">
             <div class="campaign__wrapper">
               <div class="campaign__head">
-                <h2 class="campaign__subtitle">campaign</h2>
-                <h3 class="campaign__title common-title">キャンペーン</h3>
+                <p class="campaign__subtitle">campaign</p>
+                <h2 class="campaign__title common-title">キャンペーン</h2>
 
                 <div class="campaign__navigation">
                   <div class="campaign-button-prev campaign-btn"></div>
@@ -87,9 +87,9 @@
           ?>
 
           <?php if (!is_wp_error($campaign_terms) && !empty($campaign_terms)) : ?>
-            <h4 class="slide__block-title">
+            <div class="slide__block-title">
               <?php echo esc_html($campaign_terms[0]->name); ?>
-            </h4>
+            </div>
           <?php endif; ?>
 
           <p class="slide__block-txt">
@@ -129,30 +129,41 @@
         <div class="corner__inner inner inner--corner">
           <div class="corner__container">
             <div class="corner__head">
-              <h2 class="corner__subtitle">corner</h2>
-              <h3 class="corner__title common-title">コーナー紹介</h3>
+              <p class="corner__subtitle">corner</p>
+              <h2 class="corner__title common-title">コーナー紹介</h2>
             </div>
             <div class="corner-type">
                <div class="corner__types-illust"></div>
+               <div class="corner__types-illust2"></div>
             <div class="corner__wrapper">
            <!-- ここにコンテンツが入る -->
-   
-                    <div class="corner__images">
-                      <img src="<?php echo esc_url(get_theme_file_uri("/image/festival@2x.jpg")); ?>" alt="" />
-                    </div>
-                    <div class="corner-type__contents">
-                      <p class="corner-type__content"><span>&#9733;</span>射的コーナーには、人気キャラクターあり!!</p>
-                      <p class="corner-type__content"><span>&#9733;</span>ヨーヨー釣りは５回につきもう一回おまけ！</p>
-                      <p class="corner-type__content"><span>&#9733;</span>トレーディングカードがもらえる！！</p>
-                      <p class="corner-type__content"><span>&#9733;</span>小さなお子様も楽しめるゲームをご用意！！</p>
-                    </div>
+            <div class="corner__cards">
+              <div class="corner__card">
+                <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/corner01.webp")); ?>" alt="">
+                 <p class="corner-type__content"><span>&#9733;</span>射的コーナーには、人気キャラクターあり!!</p>
+              </div>
+              <div class="corner__card">
+                <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/corner02.webp")); ?>" alt="">
+                <p class="corner-type__content"><span>&#9733;</span>ヨーヨー釣りは５回につきもう一回おまけ！</p>
+              </div>
+              <div class="corner__card">
+                <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/corner03.webp")); ?>" alt="">
+                 <p class="corner-type__content"><span>&#9733;</span>トレーディングカードがもらえる！！</p>
+              </div>
+              <div class="corner__card">
+                <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/corner04.webp")); ?>" alt="">
+                <p class="corner-type__content"><span>&#9733;</span>小さなお子様も楽しめるゲームをご用意！！</p>
+              </div>
+            </div>
                   </div>
+              <div class="corner__types-illust3"></div>
+              <div class="corner__types-illust4"></div>
             </div>
 
             <!-- view more -->
-             <div class="blog__btn-wrap common__btn-wrap">
+             <div class="corner__btn-wrap common__btn-wrap">
   <a href="<?php echo esc_url(home_url('/corner/')); ?>"
-     class="common__btn blog__btn blog__viewmore-btn">
+     class="common__btn corner__btn blog__viewmore-btn">
     <span class="common__btn--txt blog__btn--txt">view&nbsp;</span>
     <span class="common__btn--txt__down">more</span>
     <span class="common__btn--arrow"></span>
@@ -167,8 +178,8 @@
     <div class="course__wrapper">
 
       <div class="course__titles">
-        <h2 class="course__subtitle">course</h2>
-        <h3 class="common-title">コース</h3>
+        <p class="course__subtitle">course</p>
+        <h2 class="common-title">コース</h2>
       </div>
 
       <div class="course__cards">
@@ -224,9 +235,9 @@
 
                 <div class="course__card--contents">
                   <div class="course__card--titles">
-                     <h2 class="course__type-content">
+                     <p class="course__type-content">
                           <?php the_title(); ?>
-                      </h2>
+                      </p>
                     <?php
                     // 投稿本文を取得
                     $course_content = get_the_content();
@@ -246,13 +257,29 @@
                     <?php endif; ?>
                   </div>
 
-                  <p class="blog__card--txt">
-                    <?php
-                    echo esc_html(
-                      wp_trim_words(get_the_excerpt(), 60, '…')
+                  <?php
+                    // 本文から、タイトル横に表示した最初のh3を除く
+                    $course_description = preg_replace(
+                        '/<h3\b[^>]*>.*?<\/h3>/is',
+                        '',
+                        $course_content,
+                        1
+                    );
+
+                    // ショートコードとHTMLタグを除いて説明文にする
+                    $course_description = wp_strip_all_tags(
+                        strip_shortcodes($course_description),
+                        true
                     );
                     ?>
-                  </p>
+
+                    <p class="blog__card--txt">
+                      <?php
+                      echo esc_html(
+                          wp_trim_words($course_description, 60, '…')
+                      );
+                      ?>
+                    </p>
                 </div>
               </a>
 
@@ -294,8 +321,8 @@
     <div class="blog__container">
       <div class="blog__wrapper">
         <div class="blog__titles">
-          <h2 class="blog__subtitle">blog</h2>
-          <h3 class="common-title">ブログ</h3>
+          <p class="blog__subtitle">blog</p>
+          <h2 class="common-title">ブログ</h2>
         </div>
 
         <div class="blog__cards">
@@ -340,9 +367,9 @@
                 ]); ?>
               <?php else : ?>
                 <img
-                  src="<?php echo esc_url(get_theme_file_uri('/images/common/coral-leaf.jpg')); ?>"
+                  src="<?php echo esc_url(get_theme_file_uri('/images/common/NoImage.jpg')); ?>"
                   class="blog__card--image"
-                  alt="サンゴ礁"
+                  alt=""
                 />
               <?php endif; ?>
             </div>
@@ -410,8 +437,8 @@
           <div class="voice__container">
             <div class="voice__wrapper">
   <div class="voice__titles">
-    <h2 class="voice__subtitle">voice</h2>
-    <h3 class="voice__title common-title">お客様の声</h3>
+    <p class="voice__subtitle">voice</p>
+    <h2 class="voice__title common-title">お客様の声</h2>
   </div>
 
   <?php
@@ -467,9 +494,9 @@
                   <?php endif; ?>
 
                   <?php if (!empty($voice_labels)) : ?>
-                    <h4 class="voice__active-content<?php echo $is_second ? ' voice__active-content-fan' : ''; ?>">
+                    <h3 class="voice__active-content<?php echo $is_second ? ' voice__active-content-fan' : ''; ?>">
                       <?php echo esc_html(implode('／', array_unique($voice_labels))); ?>
-                    </h4>
+                    </h3>
                   <?php endif; ?>
 
                 </div>
@@ -490,7 +517,7 @@
                   ?>
                 <?php else : ?>
                   <img
-                    src="<?php echo esc_url(get_theme_file_uri('/images/common/woman.jpg')); ?>"
+                    src="<?php echo esc_url(get_theme_file_uri('/images/common/NoImage.jpg')); ?>"
                     class="info-color-image"
                     alt=""
                   />

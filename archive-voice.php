@@ -3,8 +3,8 @@
      <div class="first-view js-first-view voice-view is-visible">
         <div class="first-view__inner view voice-view__inner">
           <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/voice-fv@2x.jpg")); ?>" />
-            <img src="<?php echo esc_url(get_theme_file_uri("/image/voice-fv-sp@2x.jpg")); ?>" alt="美しい海で泳ぐ人たち" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/beige_sp.webp")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/beige.webp")); ?>" alt="お客様の声" />
           </picture>
         </div>
           <div class="view__title diving-title voice-title">
@@ -38,10 +38,10 @@
                   <div class="voice__type--titles">
                     <div class="voice__type--heading voice__active">
                       <p class="voice__type--age">20代(女性)</p>
-                      <h4 class="voice__type-content"><?php the_title(); ?></h4>
+                      <h2 class="voice__type-content"><?php the_title(); ?></h2>
                     </div>
                     <!-- ヘディングの横並び -->
-                    <h4 class="voice__card-title voice__card-title-next">ここにタイトルが入ります。ここにタイトル</h4>
+                    <p class="voice__card-title voice__card-title-next">ここにタイトルが入ります。ここにタイトル</p>
                     <!-- ここまでヘディングの左側 -->
                   </div>
                   <div class="voice-types__image">

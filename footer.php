@@ -3,14 +3,14 @@
     <div class="footer__wrapper">
     <div class="footer__titles">
         <h2 class="footer__title">
-        <img src="<?php echo esc_url(get_theme_file_uri("/image/treat-meet.png")); ?>" alt="CodeUpsのロゴ" class="footer__img" />
+        <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/treat-meet.webp")); ?>" alt="ごほうびビュッフェ" class="footer__img" />
         </h2>
         <div class="footer__sns">
         <span class="footer__sns-facebook">
-            <img src="<?php echo esc_url(get_theme_file_uri("/images/common/facebook.svg")); ?>" alt="facebookのロゴ" class="footer__sns-logo" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/images/common/facebook.svg")); ?>" alt="facebook" class="footer__sns-logo" />
         </span>
         <span class="footer__sns-insta">
-            <img src="<?php echo esc_url(get_theme_file_uri("/images/common/instagram.svg")); ?>" alt="instagramのロゴ" class="footer__sns-logo" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/images/common/instagram.svg")); ?>" alt="instagram" class="footer__sns-logo" />
         </span>
         </div>
     </div>

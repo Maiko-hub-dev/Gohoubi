@@ -138,8 +138,8 @@
     width: 333px;
     padding: 0.9875rem 0.875rem 0.45rem;
     max-width: 100%;
-    aspect-ratio: 333/447;
-    height: 447px;
+    aspect-ratio: 333/400;
+    /* height: 447px; */
     overflow: visible;
   }
 }
@@ -508,6 +508,10 @@
   .aside__container {
     padding-top: 0rem;
   }
+}
+.aside__container img {
+  object-fit: cover;
+  margin-top: 1rem;
 }
 .sidebar__title {
   display: flex;

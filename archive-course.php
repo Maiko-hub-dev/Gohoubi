@@ -1,6 +1,5 @@
 <?php get_header(); ?>
 
-
 <main>
 <?php
 $course_taxonomies = [
@@ -12,8 +11,8 @@ $course_taxonomies = [
     <div class="first-view js-first-view course-view is-visible">
         <div class="first-view__inner view course-view__inner">
             <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/corse@2x.jpg")); ?>" />
-            <img src="<?php echo esc_url(get_theme_file_uri("/image/corse@2x.jpg")); ?>" alt="" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/premium-meet.webp")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/premium-meet.webp")); ?>" alt="" />
           </picture>
         </div>
 

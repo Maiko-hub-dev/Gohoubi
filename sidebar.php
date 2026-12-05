@@ -5,7 +5,7 @@
 
   <h2 class="sidebar__title">
     <img
-      src="<?php echo esc_url(get_theme_file_uri('/image/cat@2x.png')); ?>"
+      src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
       alt="猫のイラスト"
     />
     <span class="sidebar__title--text">人気記事</span>
@@ -42,7 +42,7 @@
             <?php else : ?>
 
               <img
-                src="<?php echo esc_url(get_theme_file_uri('/images/common/no-image.webp')); ?>"
+                src="<?php echo esc_url(get_theme_file_uri('/images/common/NoImage.jpg')); ?>"
                 alt=""
                 width="121"
                 height="90"
@@ -83,8 +83,8 @@
     <div class="aside__box">
     <h2 class="sidebar__title">
         <img
-        src="<?php echo esc_url(get_theme_file_uri('/image/cat@2x.png')); ?>"
-        alt="くじらのイラスト"
+        src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
+        alt=""
         />
         <span class="sidebar__title--text">口コミ</span>
     </h2>
@@ -109,7 +109,7 @@
             ]); ?>
             <?php else : ?>
             <img
-                src="<?php echo esc_url(get_theme_file_uri('/images/common/sidebar-voice.jpg')); ?>"
+                src="<?php echo esc_url(get_theme_file_uri('/images/common/NoImage.jpg')); ?>"
                 alt=""
                 class="aside__voice--img"
             />
@@ -177,8 +177,8 @@
     <div class="aside__box aside__box--campaign">
     <h2 class="sidebar__title">
         <img
-        src="<?php echo esc_url(get_theme_file_uri('/image/cat@2x.png')); ?>"
-        alt="くじらのイラスト"
+        src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
+        alt="猫"
         class="aside__img"
         />
         <span class="sidebar__title--text">キャンペーン</span>
@@ -266,7 +266,7 @@
         <div class="aside__box">
         <h2 class="sidebar__title">
             <img
-            src="<?php echo esc_url(get_theme_file_uri('/image/cat@2x.png')); ?>"
+            src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
             alt="猫のイラスト"
             />
             <span class="sidebar__title--text">アーカイブ</span>

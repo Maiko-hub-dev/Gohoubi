@@ -17,7 +17,7 @@
 
     <?php if (is_front_page()) : ?>
         <div id="splash">
-      <div id="splash_logo"><img src="<?php echo esc_url(get_theme_file_uri("/image/name.png")); ?>" alt="ごほうびビュッフェ" class="fadeUp" /></div>
+      <div id="splash_logo"><img src="<?php echo esc_url(get_theme_file_uri("/image-webp/name.webp")); ?>" alt="ごほうびビュッフェ" class="fadeUp" /></div>
       <!--画像部分は適宜差し換えてください-->
       <!--/splash-->
     </div>
@@ -31,7 +31,7 @@
       <div class="headeer__inner">
         <div class="header__skelto">
           <a href="<?php echo esc_url( home_url('/') ); ?>" class="header__link">
-            <img src="<?php echo esc_url(get_theme_file_uri("/image/treat-meet.png")); ?>" alt="ごほうびロゴ" loading="lazy" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/treat-meet.webp")); ?>" alt="ごほうびビュッフェ" loading="lazy" />
           </a>
         </div>
       </div>

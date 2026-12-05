@@ -4,8 +4,8 @@
     <div class="first-view js-first-view corner-view is-visible">
         <div class="first-view__inner view corner-view__inner">
           <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/blog03@2x.jpg")); ?>" />
-            <img src="<?php echo esc_url(get_theme_file_uri("/image/blog03@2x.jpg")); ?>" alt="" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/blog03.webp")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/blog03.webp")); ?>" alt="" />
           </picture>
        
 
@@ -28,7 +28,7 @@
            <!-- ここにコンテンツが入る -->
    
                     <div class="corner__images">
-                      <img src="<?php echo esc_url(get_theme_file_uri("/image/festival@2x.jpg")); ?>" alt="" />
+                      <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/festival.webp")); ?>" alt="" />
                     </div>
                     <div class="corner-type__contents">
                       <p class="corner-type__content"><span>&#9733;</span>射的コーナーには、人気キャラクターあり!!</p>

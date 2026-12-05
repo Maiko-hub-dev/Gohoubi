@@ -3,8 +3,8 @@
      <div class="first-view js-first-view campaign-view is-visible">
         <div class="first-view__inner view campaign-view__inner">
           <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/campaign03@2x.jpg")); ?>" />
-            <img src="<?php echo esc_url(get_theme_file_uri("/image/campaign03@2x.jpg")); ?>" alt="" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/campaign03.webp")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/campaign03.webp")); ?>" alt="" />
           </picture>
         </div>
           <div class="view__title diving-title campaign-title">
@@ -83,7 +83,7 @@ $archive_url = get_post_type_archive_link('campaign');
                       }  ?>
                   </div>
                   <div class="campaign__types--title">
-                      <h4 class="campaign__type-subtitle"><?php the_title(); ?></h4>
+                      <p class="campaign__type-subtitle"><?php the_title(); ?></p>
                   </div>
                   <p class="campaign__type--age"><?php the_content(); ?></p>
                 </a>

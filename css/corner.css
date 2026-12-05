@@ -88,21 +88,7 @@
   height: 100vh;
   background-color: antiquewhite;
 }
-@media screen and (min-width: 768px) {
-  .course:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 31.25rem;
-    background-image: url(./transparent-sea-C-hAdU2T.jpg);
-    background-repeat: no-repeat;
-    background-position: top center;
-    background-size: cover;
-    z-index: -1;
-  }
-}
+
 .course__wrapper {
   margin-top: 5rem;
 }
@@ -117,34 +103,7 @@
     padding: 0 0.9375rem;
   }
 }
-@media screen and (min-width: 768px) {
-  .course__illust {
-    position: absolute;
-    background-image: url(./fishes-BHmWTkp_.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    left: 0;
-    background-size: cover;
-    width: min(27.3125rem, 32%);
-    aspect-ratio: 437/201;
-    margin-top: 1.65rem;
-    margin-left: 6.35rem;
-  }
-}
-@media screen and (min-width: 768px) {
-  .course__fishes-illust {
-    position: absolute;
-    background-image: url(./fishes-to-right-B43GruLD.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    width: min(18.75rem, 32%);
-    aspect-ratio: 437/201;
-    margin-top: 0rem;
-    margin-left: 6.35rem;
-    bottom: -6rem;
-  }
-}
+
 .course__titles {
   position: relative;
   display: flex;
@@ -166,6 +125,17 @@
   position: relative;
   margin-top: 0rem;
 }
+.corner__btn-wrap.common__btn-wrap {
+  width: 12.725rem;
+  margin: 0 auto;
+}
+@media screen and (min-width: 768px) {
+  .common__btn.corner__btn {
+    margin: 0rem auto 0 -0.125rem;
+    padding: 0.875rem 2.45rem;
+  }
+}
+
 @media screen and (min-width: 768px) {
   .course__title {
     color: #fff;

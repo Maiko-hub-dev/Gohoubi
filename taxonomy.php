@@ -6,10 +6,10 @@
       <picture>
         <source
           media="(max-width: 767px)"
-          srcset="<?php echo esc_url(get_theme_file_uri('/images/common/sp/campaign-sp-fv.jpg')); ?>"
+          srcset="<?php echo esc_url(get_theme_file_uri('/image-webp/campaign00.webp')); ?>"
         />
         <img
-          src="<?php echo esc_url(get_theme_file_uri('/images/common/campaign-fv.jpg')); ?>"
+          src="<?php echo esc_url(get_theme_file_uri('/images-webp/campaign00.webp')); ?>"
           alt="キャンペーン"
         />
       </picture>
@@ -110,14 +110,14 @@
               <div class="campaign__type--titles">
                 <div class="campaign__type--heading campaign__active">
 
-                  <h4 class="campaign__type-content">
+                  <p class="campaign__type-content">
                     <?php the_title(); ?>
-                  </h4>
+                  </p>
                 </div>
 
-                <h4 class="campaign__card-title campaign__card-title-next">
+                <p class="campaign__card-title campaign__card-title-next">
                  <?php the_content(); ?>
-                </h4>
+                </p>
               </div>
 
               <div class="campaign-types__image">
