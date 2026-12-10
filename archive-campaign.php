@@ -3,8 +3,8 @@
      <div class="first-view js-first-view campaign-view is-visible">
         <div class="first-view__inner view campaign-view__inner">
           <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/campaign03.webp")); ?>" />
-            <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/campaign03.webp")); ?>" alt="" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/webp/campaign03.webp")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image/webp/campaign03.webp")); ?>" alt="" />
           </picture>
         </div>
           <div class="view__title diving-title campaign-title">
@@ -18,18 +18,18 @@
       <!-- コンテンツ部分 -->
         <div class="campaign-type__wrapper">
             <!-- カテゴリー一覧 -->
-<?php
-$taxonomy = 'campaign_category';
+        <?php
+        $taxonomy = 'campaign_category';
 
-$campaign_terms = [
-    'anniversary' => '記念日',
-    'pointcard'   => 'ポイント企画',
-    'birthday'    => '誕生日祝い',
-    'child-lucky' => 'お子様連れの方',
-];
+        $campaign_terms = [
+            'anniversary' => '記念日',
+            'pointcard'   => 'ポイント企画',
+            'birthday'    => '誕生日祝い',
+            'child-lucky' => 'お子様連れの方',
+        ];
 
-$archive_url = get_post_type_archive_link('campaign');
-?>
+        $archive_url = get_post_type_archive_link('campaign');
+        ?>
 
 <ul class="campaign-type__tablist">
     <li>
@@ -67,7 +67,6 @@ $archive_url = get_post_type_archive_link('campaign');
         </li>
     <?php endforeach; ?>
 </ul>
-          <div class="">
       <?php if (have_posts()) : ?>
         <div class="campaign-types__cards">
               <?php while (have_posts()) : the_post(); ?>
@@ -82,10 +81,39 @@ $archive_url = get_post_type_archive_link('campaign');
                           'alt'   => get_the_title(),     ]);
                       }  ?>
                   </div>
-                  <div class="campaign__types--title">
-                      <p class="campaign__type-subtitle"><?php the_title(); ?></p>
-                  </div>
-                  <p class="campaign__type--age"><?php the_content(); ?></p>
+                    <?php
+                    $campaign_body = apply_filters('the_content', get_the_content());
+                    $campaign_heading = get_the_title(); // 本文に h2 がない過去の投稿用
+                    $heading_pattern = '~<h2(?=\s|>)[^>]*>(.*?)</h2\s*>~is';
+
+                    if (preg_match($heading_pattern, $campaign_body, $matches)) {
+                        $heading_text = trim(wp_strip_all_tags($matches[1]));
+
+                        if ($heading_text !== '') {
+                            $campaign_heading = $heading_text;
+                        }
+
+                        // 見出しはカード上部に表示するので、説明文からは取り除く
+                        $campaign_body = preg_replace($heading_pattern, '', $campaign_body, 1);
+                    }
+
+                    // 過去の投稿に残っている h3 も一覧の説明文から取り除く
+                    $campaign_body = preg_replace(
+                        '~<h3(?=\s|>)[^>]*>.*?</h3\s*>~is',
+                        '',
+                        $campaign_body
+                    );
+                    ?>
+
+                    <div class="campaign__types--title">
+                    <h2 class="campaign__type-subtitle">
+                        <?php echo esc_html(wp_html_excerpt($campaign_heading, 15, '...')); ?>
+                    </h2>
+                    </div>
+
+                    <div class="campaign__type--age">
+                    <?php echo $campaign_body; ?>
+                    </div>
                 </a>
                 <?php endwhile; ?>
                 </div>
@@ -97,7 +125,7 @@ $archive_url = get_post_type_archive_link('campaign');
             </div>
 
       <!-- サブループ終わり -->
-        </div>
+
       </div>
       <!-- questions呼び出し -->
 <?php get_template_part('template-parts/questions'); ?>

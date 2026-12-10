@@ -618,23 +618,7 @@ body.is-loaded .header__inner {
   border: none;
   border-top: #408f95 1px solid;
 }
-.slide__text {
-  color: #0d2936;
-  font-size: 0.875rem;
-  line-height: 1.1714;
-  text-align: center;
-  font-family:
-    Noto Sans JP,
-    sans-serif;
-}
-@media screen and (min-width: 768px) {
-  .slide__text {
-    font-size: 1rem;
-    width: 100%;
-    text-align: left;
-    padding: 0.5rem 1rem 0 3.5rem;
-  }
-}
+
 .slide__prices {
   display: flex;
   justify-content: space-around;
@@ -1731,7 +1715,6 @@ body.is-loaded .header__inner {
   .voice__active-content.voice__active-content-fan {
     padding: 0.125rem 0.75rem;
     min-width: 7.875rem;
-    margin-left: 5.75rem;
   }
 }
 .voice__btn.common__btn {
@@ -2413,7 +2396,6 @@ body.is-loaded .header__inner {
 }
 @media screen and (min-width: 768px) {
   .sidebar__title span {
-    font-size: 1.5rem;
     letter-spacing: 0.03em;
   }
 }
@@ -3071,7 +3053,6 @@ body.is-loaded .header__inner {
   object-fit: contain;
 }
 .voice__type--titles {
-  border-bottom: 1px solid #c7b757;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
@@ -3085,7 +3066,6 @@ body.is-loaded .header__inner {
     justify-content: start;
     padding: 0;
     margin: 0 auto;
-    border-bottom: none;
   }
 }
 .voice__type--age {

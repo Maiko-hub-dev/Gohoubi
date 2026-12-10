@@ -703,89 +703,6 @@ body.is-loaded .sp-nav {
   }
 }
 
-.view__swiper .swiper-slide picture,
-.view__swiper .swiper-slide img {
-  width: 100%;
-  height: 100%;
-}
-
-.swiper {
-  overflow: hidden;
-}
-
-.swiper-slide img {
-  display: block;
-  object-fit: cover;
-}
-
-.swiper2 {
-  width: 100%;
-  position: relative;
-  overflow: hidden !important;
-}
-
-.swiper2 .swiper-wrapper {
-  transition-timing-function: linear;
-  display: flex;
-  align-items: stretch;
-  height: 100%;
-  box-sizing: border-box;
-  margin-bottom: 1rem;
-}
-
-.swiper2 .swiper-slide {
-  width: 280px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: inherit;
-}
-
-@media screen and (min-width: 768px) {
-  .swiper2 .swiper-slide {
-    min-width: 333px;
-  }
-}
-
-.swiper-slide.campaign__swiper-slide {
-  overflow: visible;
-}
-
-@media screen and (min-width: 768px) {
-  .swiper-slide.campaign__swiper-slide {
-    height: 445px;
-  }
-}
-
-.swiper2 .swiper-slide img {
-  max-height: 188px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media screen and (min-width: 768px) {
-  .swiper2 .swiper-slide img {
-    aspect-ratio: 333/223;
-    min-height: 223px;
-    max-width: 333px;
-  }
-}
-
-.swiper2 .swiper-slide .slide__block {
-  width: 100%;
-  max-width: 333px;
-  box-sizing: border-box;
-  overflow: visible;
-  height: 178px;
-}
-
-@media screen and (min-width: 768px) {
-  .swiper2 .swiper-slide .slide__block {
-    height: 222px;
-  }
-}
-
 .slide__block--titles {
   min-height: 3.875rem;
   border-bottom: 1px solid #c7b757;
@@ -1268,8 +1185,7 @@ body.is-loaded .sp-nav {
 .slide__text {
   color: #0d2936;
   font-size: 0.875rem;
-  line-height: 1.1714;
-  text-align: center;
+
   font-family:
     Noto Sans JP,
     sans-serif;
@@ -3238,14 +3154,14 @@ body.is-loaded .sp-nav {
   display: block;
   width: 100%;
 }
-.campaign-type__card a {
+/* .campaign-type__card a {
   padding: 0.5rem 1rem 1.5rem;
   background-color: #fff;
   width: 100%;
   max-width: 600px;
   margin: 0 auto;
   transition: background-color 0.5s ease;
-}
+} */
 
 @media screen and (min-width: 768px) {
   .campaign-type__card a {
@@ -3255,17 +3171,17 @@ body.is-loaded .sp-nav {
   }
 }
 
-.campaign-type__card:not(:first-child) {
+/* .campaign-type__card:not(:first-child) {
   margin-top: 2.5rem;
-}
+} */
 
-@media screen and (min-width: 768px) {
+/* @media screen and (min-width: 768px) {
   .campaign-type__card:not(:first-child) {
     max-width: initial;
     margin-top: 0;
     padding: 0.5rem 1rem 1rem 1.5rem;
   }
-}
+} */
 
 .campaign-type__card:hover {
   opacity: 0.9;
@@ -3398,7 +3314,8 @@ body.is-loaded .sp-nav {
     row-gap: 5rem;
     padding: 1rem 1rem 1.5rem;
     max-width: 1080px;
-    aspect-ratio: 520 /620;
+    grid-auto-rows: 1fr;
+    align-items: stretch;
   }
 }
 .campaign-types__cards .wp-block-paragraph {
@@ -3414,6 +3331,24 @@ body.is-loaded .sp-nav {
     text-align: left;
   }
 }
+@media screen and (min-width: 768px) {
+  /* カテゴリー別一覧：グリッドの高さを中身に合わせる */
+  .campaign-category .campaign-types__cards {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    grid-auto-rows: max-content;
+    align-content: start;
+    align-items: start;
+  }
+
+  /* 各カード：画像・見出し・本文に合わせた高さにする */
+  .campaign-category .campaign-type__card {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
 .campaign-types__image img {
   display: block;
   aspect-ratio: 180/140;
@@ -3421,7 +3356,7 @@ body.is-loaded .sp-nav {
 }
 
 .campaign__type--titles {
-  border-bottom: 1px solid #c7b757;
+  /* border-bottom: 1px solid #c7b757; */
   display: flex;
   flex-direction: column;
   justify-content: space-around;
@@ -3439,6 +3374,16 @@ body.is-loaded .sp-nav {
     justify-content: start;
     padding: 0;
     max-width: 276px;
+  }
+}
+.campaign-type__card .wp-block-heading {
+  border-bottom: 1px solid #c7b757;
+  line-height: 1.5;
+  padding: 0 0 0.5rem;
+}
+@media screen and (min-width: 768px) {
+  .campaign-type__card .wp-block-heading {
+    min-height: 3.75rem;
   }
 }
 .campaign__types--title h4 {
@@ -3585,7 +3530,22 @@ body.is-loaded .sp-nav {
   align-items: center;
   justify-content: center;
 }
-
+@media screen and (min-width: 768px) {
+  .campaign-type__taxonomy {
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+.campaign-type__taxonomy .campaign-type__cards {
+  align-items: start;
+  align-content: start;
+  aspect-ratio: auto;
+}
+.campaign-type__taxonomy .campaign-type__card {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
 /* 個別記事ようCSS */
 .campaign-detail {
   padding: 3.75rem 0;

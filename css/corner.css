@@ -89,15 +89,6 @@
   background-color: antiquewhite;
 }
 
-.course__wrapper {
-  margin-top: 5rem;
-}
-@media screen and (min-width: 768px) {
-  .course__wrapper {
-    margin-top: 0;
-    padding: 4rem 0;
-  }
-}
 @media screen and (min-width: 768px) {
   .course__container {
     padding: 0 0.9375rem;
@@ -125,6 +116,7 @@
   position: relative;
   margin-top: 0rem;
 }
+
 .corner__btn-wrap.common__btn-wrap {
   width: 12.725rem;
   margin: 0 auto;

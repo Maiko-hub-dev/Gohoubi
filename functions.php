@@ -52,18 +52,21 @@ function my_script_init()
         'style-css',
         get_template_directory_uri() . '/main.css',
         [],
-        '1.0.1'
+        // ファイル更新日時をバージョンにして、Safari 等のキャッシュで古いCSSが残らないようにする
+        file_exists(get_template_directory() . '/main.css') ? filemtime(get_template_directory() . '/main.css') : '1.0.1'
     );
-        // blogページ専用CSS
-    if (is_home()|| is_singular('post')) {
-    wp_enqueue_style(
-    'blog-css',
-    get_template_directory_uri() . '/css/blog-BL_27oE9.css',
-     ['style-css'],
-    '1.0.0');
-    };
-// ブログ詳細ページ
 
+// ブログ詳細ページ
+// blogページ専用CSS
+if ( is_home() || is_singular('post') ) {
+    $blog_css = '/css/blog-BL_27oE9.css';
+    wp_enqueue_style(
+        'blog-css',
+        get_template_directory_uri() . $blog_css,
+        ['style-css'],
+        filemtime( get_template_directory() . $blog_css )
+    );
+}
 // 口コミ一覧・詳細ページ専用CSS
 if (is_post_type_archive('voice') || is_singular('voice')) {
     wp_enqueue_style(
@@ -414,3 +417,26 @@ function gohoubi_course_archive_query(WP_Query $query): void {
     }
 }
 add_action('pre_get_posts', 'gohoubi_course_archive_query');
+// 「口コミ」の管理メニューに「口コミカテゴリー」を追加する。
+function buffe_register_voice_category() {
+    register_taxonomy(
+        'voice_category',
+        ['voice'],
+        [
+            'labels' => [
+                'name'          => '口コミカテゴリー',
+                'singular_name' => '口コミカテゴリー',
+                'menu_name'     => '口コミカテゴリー',
+                'all_items'     => '口コミカテゴリー一覧',
+                'add_new_item'  => '口コミカテゴリーを追加',
+                'edit_item'     => '口コミカテゴリーを編集',
+            ],
+            'public'       => true,
+            'hierarchical' => true,
+            'show_ui'      => true,
+            'show_in_menu' => true,
+            'show_in_rest' => true,
+        ]
+    );
+}
+add_action('init', 'buffe_register_voice_category');

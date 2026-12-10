@@ -25,48 +25,42 @@
     z-index: -1;
   }
 }
-.course__wrapper {
-  margin-top: 5rem;
-}
 @media screen and (min-width: 768px) {
-  .course__wrapper {
-    margin-top: 0;
-    padding: 4rem 0;
+  .course__types-illust {
+    position: absolute;
+    background-image: url("image-webp/chache.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    width: min(18.75rem, 45%);
+    aspect-ratio: 437/ 201;
+    margin-top: 0rem;
+    left: -5rem;
+    top: 2.25rem;
+    pointer-events: none;
+    transform: rotate(345deg);
   }
+}
+.course__types-illust2 {
+  position: absolute;
+  background-image: url(image-webp/pae.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: min(19.75rem, 50%);
+  aspect-ratio: 437 / 201;
+  margin-top: 0rem;
+  right: -5rem;
+  top: 2.25rem;
+  pointer-events: none;
+  transform: rotate(20deg);
 }
 @media screen and (min-width: 768px) {
   .course__container {
     padding: 0 0.9375rem;
   }
 }
-@media screen and (min-width: 768px) {
-  .course__illust {
-    position: absolute;
-    background-image: url(./fishes-BHmWTkp_.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    left: 0;
-    background-size: cover;
-    width: min(27.3125rem, 32%);
-    aspect-ratio: 437/201;
-    margin-top: 1.65rem;
-    margin-left: 6.35rem;
-  }
-}
-@media screen and (min-width: 768px) {
-  .course__fishes-illust {
-    position: absolute;
-    background-image: url(./fishes-to-right-B43GruLD.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    width: min(18.75rem, 32%);
-    aspect-ratio: 437/201;
-    margin-top: 0rem;
-    margin-left: 6.35rem;
-    bottom: -6rem;
-  }
-}
+
 .course__titles {
   position: relative;
   display: flex;
@@ -302,7 +296,7 @@
 .course-detail__titles {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
 }
 .course-detail__title {
   margin: 0 0.5rem 1.5rem;
@@ -311,11 +305,7 @@
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-@media screen and (min-width: 768px) {
-  .course-detail__title {
-    margin: 0.5rem 1rem 1rem;
-  }
-}
+
 .course-detail__image {
   margin-bottom: 2rem;
 }
@@ -382,15 +372,20 @@
   .course-detail__inner {
     max-width: 840px;
   }
-
-  .course-detail__title {
-    font-size: 2rem;
-  }
 }
 .course__txt-content {
+  display: inline-block;
   margin-right: 0.5rem;
+  width: fit-content;
+  font-size: 1rem;
 }
-
+@media screen and (min-width: 768px) {
+  .course__txt-content {
+    margin-right: 0.5rem;
+    width: fit-content;
+    font-size: 1.35rem;
+  }
+}
 @media screen and (min-width: 768px) {
   .course-type {
     margin: 0 auto;
@@ -540,7 +535,6 @@
 }
 @media screen and (min-width: 768px) {
   .sidebar__title span {
-    font-size: 1.5rem;
     letter-spacing: 0.03em;
   }
 }
@@ -827,8 +821,7 @@
 .slide__text {
   color: #0d2936;
   font-size: 0.875rem;
-  line-height: 1.1714;
-  text-align: center;
+
   font-family:
     Noto Sans JP,
     sans-serif;

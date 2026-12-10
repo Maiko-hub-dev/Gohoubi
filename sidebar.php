@@ -1,9 +1,9 @@
 <aside class="sidebar common-sidebar">
           
 <!-- 人気記事 -->
-<section class="sidebar__popular">
+<section class="sidebar__popular sp__width">
 
-  <h2 class="sidebar__title">
+  <h2 class="sidebar__title popular__title">
     <img
       src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
       alt="猫のイラスト"
@@ -80,8 +80,8 @@
 <!-- 人気記事ここまで -->
 
     <!-- 口コミ -->
-    <div class="aside__box">
-    <h2 class="sidebar__title">
+    <div class="aside__box ">
+    <h2 class="sidebar__title cat__title">
         <img
         src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
         alt=""
@@ -115,7 +115,7 @@
             />
             <?php endif; ?>
 
-            <div class="aside__list">
+            <div class="aside__list cat__list">
                 <?php
                 $voice_content = get_the_content();
                 $voice_heading = '';
@@ -175,7 +175,7 @@
 
     <!-- キャンペーン -->
     <div class="aside__box aside__box--campaign">
-    <h2 class="sidebar__title">
+    <h2 class="sidebar__title cat__title">
         <img
         src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
         alt="猫"
@@ -263,8 +263,8 @@
     <!-- キャンペーンここまで -->
 
         <!-- アーカイブ -->
-        <div class="aside__box">
-        <h2 class="sidebar__title">
+        <div class="aside__box archive__box">
+        <h2 class="sidebar__title cat__title">
             <img
             src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
             alt="猫のイラスト"
@@ -272,7 +272,7 @@
             <span class="sidebar__title--text">アーカイブ</span>
         </h2>
 
-        <div class="aside__container">
+        <div class="aside__container archive__container">
             <div class="aside__archive archive">
 
             <?php

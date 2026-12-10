@@ -3,8 +3,8 @@
     <div class="first-view js-first-view blog-view is-visible">
         <div class="first-view__inner view blog-view__inner">
           <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/fv.webp")); ?>" />
-            <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/fv-1.webp")); ?>" alt="牛" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/webp/blog-fv.webp")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image/webp/blog-fv.webp")); ?>" alt="牛" />
           </picture>
         </div>
         <div class="view__title diving-title blog-title">
@@ -20,7 +20,7 @@
           <div class="blog__types-illust"></div>
     <div class="blog-list__wrapper">
     <div class="blog-list__contents">
-            <div class="contents__inner">
+            <div class="blog-list__cards">
 
               <?php if (have_posts()) : ?>
                 <?php while (have_posts()) : the_post(); ?>
