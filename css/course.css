@@ -55,11 +55,6 @@
   pointer-events: none;
   transform: rotate(20deg);
 }
-@media screen and (min-width: 768px) {
-  .course__container {
-    padding: 0 0.9375rem;
-  }
-}
 
 .course__titles {
   position: relative;
@@ -70,31 +65,6 @@
   .course__titles {
     margin: 0 auto;
     padding: 0.25rem 0 0;
-  }
-}
-.course__title {
-  font-family: Lato, sans-serif;
-  font-size: 2rem;
-  line-height: 1.25;
-  color: #0d2936;
-  text-transform: capitalize;
-  text-align: center;
-  position: relative;
-  margin-top: 0rem;
-}
-@media screen and (min-width: 768px) {
-  .course__title {
-    color: #fff;
-    font-size: 2.5rem;
-    padding: 0 0.25rem 0 0.125rem;
-  }
-}
-.course__title:first-letter {
-  color: #c7b757;
-}
-@media screen and (min-width: 768px) {
-  .course__title:first-letter {
-    color: #fff;
   }
 }
 .course__subtitle {
@@ -156,14 +126,8 @@
 .course__card.course__card-next .course__card--titles {
   padding: 0.25rem 0 0.125rem;
 }
-.course__card.course__card-next .course__card-title {
-  margin-top: 0;
-}
 .course__card.course__card-third .course__card--titles {
   padding: 0rem 0 0.25rem;
-}
-.course__card.course__card-third .course__card-title {
-  margin-top: 0;
 }
 
 .course__card-images {
@@ -199,20 +163,6 @@
     padding: 1.125rem 0 1.0625rem;
   }
 }
-.course__card--content {
-  overflow: visible;
-}
-@media screen and (min-width: 768px) {
-  .course__card--content {
-    aspect-ratio: 301/206;
-  }
-}
-.course__card-date {
-  color: #0d2936;
-  font-family: Lato, sans-serif;
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
 .course__card--titles {
   border-bottom: 1px solid #c7b757;
   padding: 0.25rem 0;
@@ -225,32 +175,6 @@
   }
 }
 
-.course__card--line {
-  border: none;
-  border: 1px solid #c7b757;
-  line-height: 1;
-}
-.course__card--txt {
-  color: #0d2936;
-  line-height: 1.5;
-  padding: 0.9875rem 0 0;
-  letter-spacing: 0.005rem;
-  font-family:
-    Noto Sans JP,
-    sans-serif;
-  overflow: visible;
-}
-@media screen and (min-width: 768px) {
-  .course__card--txt {
-    padding: 0.875rem 0.25rem 0 0;
-    aspect-ratio: 301/136;
-  }
-}
-@media screen and (min-width: 768px) {
-  .course__u-desktop {
-    display: block;
-  }
-}
 .common__btn.course__btn {
   line-height: 1.25;
   margin-top: 0;
@@ -343,26 +267,10 @@
     padding: 1rem 0rem 0.75rem;
   }
 }
-.course-detail__back {
-  margin-top: 3rem;
-  text-align: center;
-  margin-bottom: 1rem;
-}
 .course-detail__article:not(:first-child) {
   margin-top: 1.5rem;
 }
-.course-detail__back-link {
-  display: inline-block;
-  padding: 0.875rem 1.5rem;
-  border: 1px solid #4b1c11;
-  color: #4b1c11;
-  text-decoration: none;
-}
 
-.course-detail__back-link:hover {
-  background-color: #4b1c11;
-  color: #fff;
-}
 
 @media screen and (min-width: 768px) {
   .course-detail {
@@ -422,46 +330,6 @@
     margin-top: 4.35rem;
     max-width: 1080px;
     margin-inline: auto;
-  }
-}
-.course-list__wrapper {
-  position: relative;
-}
-.course-list__head {
-  display: flex;
-  justify-content: center;
-  flex-direction: column-reverse;
-  align-items: flex-end;
-  position: relative;
-}
-.course-list__title.common-title {
-  font-weight: 300;
-}
-@media screen and (min-width: 768px) {
-  .course-list__title.common-title {
-    padding-left: 0;
-  }
-}
-.course-list__navigation {
-  display: none;
-}
-@media screen and (min-width: 768px) {
-  .course-list__navigation {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    min-width: 240px;
-    margin-top: 2.106875rem;
-  }
-}
-.course-list__contents {
-  position: relative;
-  margin-top: 1.125rem;
-  padding: 0 0 0.5rem;
-}
-@media screen and (min-width: 768px) {
-  .course-list__contents {
-    margin-top: 1.5rem;
   }
 }
 @media screen and (min-width: 768px) {
@@ -537,20 +405,6 @@
   .sidebar__title span {
     letter-spacing: 0.03em;
   }
-}
-.aside__block-title {
-  display: inline-block;
-  color: #c7b757;
-  border: #c7b757 solid 1px;
-  padding: 0.25rem;
-  line-height: 1.8333;
-  font-size: 0.75rem;
-  font-family:
-    Noto Sans JP,
-    sans-serif;
-  width: 6.75rem;
-  text-align: center;
-  white-space: nowrap;
 }
 
 @media screen and (min-width: 768px) {
@@ -727,16 +581,6 @@
   }
 }
 
-.course-list__contents {
-  position: relative;
-  margin-top: 1.125rem;
-  padding: 0 0 0.5rem;
-}
-@media screen and (min-width: 768px) {
-  .course-list__contents {
-    margin-top: 1.5rem;
-  }
-}
 
 .contents__inner {
   padding: 3.25rem 0 1.5rem;
@@ -758,53 +602,7 @@
     padding-top: 0rem;
   }
 }
-.aside__block-title {
-  display: inline-block;
-  color: #c7b757;
-  border: #408f95 solid 1px;
-  padding: 0.25rem;
-  line-height: 1.8333;
-  font-size: 0.75rem;
-  font-family:
-    Noto Sans JP,
-    sans-serif;
-  width: 6.75rem;
-  text-align: center;
-  white-space: nowrap;
-}
 
-@media screen and (min-width: 768px) {
-  .aside__block-title {
-    padding: 0.25rem 0.75rem;
-  }
-}
-@media screen and (min-width: 768px) {
-  .aside__block-title {
-    width: 7.25rem;
-    padding: 0.35rem 0.75rem 0.25rem;
-  }
-}
-.aside__block-title.aside__block-title2 {
-  display: inline-block;
-  color: #c7b757;
-  border: #408f95 solid 1px;
-  padding: 0.25rem;
-  line-height: 1.8333;
-  font-size: 0.75rem;
-  font-family:
-    Noto Sans JP,
-    sans-serif;
-  width: 7.5rem;
-  min-width: 120px;
-  text-align: center;
-  white-space: nowrap;
-}
-@media screen and (min-width: 768px) {
-  .aside__block-title.aside__block-title2 {
-    width: 7.5rem;
-    padding: 0.25rem 0.75rem;
-  }
-}
 .slide__block-txt {
   color: #0d2936;
   font-family:
@@ -813,10 +611,6 @@
   font-weight: 600;
   line-height: 1.5;
   margin-top: 4px;
-}
-.slide__line {
-  border: none;
-  border-top: #408f95 1px solid;
 }
 .slide__text {
   color: #0d2936;
@@ -832,53 +626,6 @@
     width: 100%;
     text-align: left;
     padding: 0.5rem 1rem 0 0.5rem;
-  }
-}
-.slide__prices {
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  padding: 0.225rem 0.5rem 0;
-}
-@media screen and (min-width: 768px) {
-  .slide__prices {
-    padding: 0 0.5rem;
-  }
-}
-.aside__discount {
-  display: inline-block;
-  text-decoration: line-through #c94800;
-  text-decoration-thickness: 3px;
-  font-family: Lato, sans-serif;
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  padding-bottom: 0.5rem;
-  font-weight: 700;
-}
-.slide__plice {
-  display: inline-block;
-  color: #c7b757;
-  font-size: 2rem;
-  font-weight: 700;
-  font-family: Lato, sans-serif;
-}
-@media screen and (min-width: 768px) {
-  .slide__plice {
-    font-size: 2.5rem;
-  }
-}
-.course-list__btn.common__btn {
-  margin-top: 0rem;
-  padding: 0.875rem 2.25rem;
-}
-@media screen and (min-width: 768px) {
-  .course-list__btn.common__btn {
-    margin-top: 4rem;
-  }
-}
-@media screen and (min-width: 768px) {
-  .course-list__viewmore.common__btn-wrap {
-    width: 12.725rem;
   }
 }
 

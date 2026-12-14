@@ -551,18 +551,6 @@
     top: 70%;
   }
 }
-.contact__title-btn.common-btn {
-  font-size: 3rem;
-  text-transform: capitalize;
-  color: #0d2936;
-  font-family:
-    Noto Sans JP,
-    sans-serif;
-  line-height: 1.571;
-  text-align: center;
-  font-weight: 300;
-  text-shadow: 2px 4px 6px rgba(13, 41, 54, 0.2);
-}
 
 .contact__form--area {
   position: relative;
@@ -633,16 +621,6 @@
   resize: vertical;
 }
 
-@media screen and (min-width: 768px) {
-  .contact__title-btn.common-btn {
-    font-size: 3.75rem;
-    font-weight: 600;
-    text-shadow: none;
-    letter-spacing: normal;
-    margin-top: -0.75rem;
-    margin-left: -0.65rem;
-  }
-}
 
 @media screen and (min-width: 768px) {
   .contact__btns--wrapper {
