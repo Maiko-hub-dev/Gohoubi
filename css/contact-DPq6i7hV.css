@@ -42,7 +42,7 @@
 .contact-view__inner.view img {
   display: block;
   position: absolute;
-  top: 50%;
+  top: 45%;
   left: 50%;
   width: 100%;
   height: 100%;
@@ -53,7 +53,7 @@
 }
 @media screen and (min-width: 768px) {
   .contact-view__inner.view img {
-    height: 100%;
+    height: 80%;
   }
 }
 .contact-title.view__title {
@@ -398,11 +398,6 @@
   outline-offset: 3px;
 }
 
-.contact__descriptions {
-  display: flex;
-  flex-direction: column;
-  padding: 0.875rem 0;
-}
 /* チェックマークの位置の基準 */
 .contact-error .contact__form--check .checkbox {
   position: relative;
@@ -438,12 +433,6 @@
 /* チェックされたとき */
 .contact-error .contact__form--check .checkbox:has(input:checked)::after {
   opacity: 1;
-}
-@media screen and (min-width: 768px) {
-  .contact__descriptions {
-    flex-direction: row;
-    padding: 1.5rem 0;
-  }
 }
 
 @media screen and (min-width: 768px) {
@@ -534,27 +523,6 @@
   transition: border-color 300ms ease;
 }
 
-@media screen and (min-width: 768px) {
-  .contact__content {
-    margin-top: 0rem;
-    max-width: 150px;
-    width: 55%;
-  }
-}
-
-.contact__btns {
-  width: 100%;
-}
-
-@media screen and (min-width: 768px) {
-  .contact__btns {
-    aspect-ratio: 477/295;
-    margin-top: 0;
-    width: 45%;
-    margin-left: 2.125rem;
-    padding: 1.5rem 0 0;
-  }
-}
 .select-box-arrow {
   content: "";
   display: block;
@@ -642,11 +610,9 @@
   resize: vertical;
 }
 
-
 @media screen and (min-width: 768px) {
   .contact__btns--wrapper {
     border-left: 1px solid #c7b757;
-    aspect-ratio: 477/255;
   }
 }
 .common__btn-wrap.send__viewmore {
@@ -1298,4 +1264,46 @@
 }
 .error__send-inner .send__btn--text.common__btn--txt {
   top: 0;
+}
+
+/* FVタイトル：course一覧と同じ位置・形にそろえる */
+.first-view .contact-title.view__title {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 10%;
+  bottom: 0;
+  width: 70%;
+  max-width: none;
+  height: fit-content;
+  margin-top: 0;
+  padding: 0.5rem;
+  transform: translateX(-10%);
+  background-color: #4b1c11;
+  text-align: left;
+}
+.first-view .contact-title__main {
+  width: 100%;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  color: #fff;
+  background-color: #4b1c11;
+  font-family:
+    Noto Sans JP,
+    sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-align: left;
+}
+@media screen and (min-width: 768px) {
+  .first-view .contact-title.view__title {
+    max-width: 600px;
+    margin-top: 2.75rem;
+    bottom: 2rem;
+    transform: translate(-10%, -2rem);
+  }
+  .first-view .contact-title__main {
+    font-size: 2.5rem;
+  }
 }

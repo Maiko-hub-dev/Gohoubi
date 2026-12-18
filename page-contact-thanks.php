@@ -11,6 +11,7 @@
         <div class="view__title diving-title contact-title">
           <h1 class="contact-title__main"><?php the_title(); ?></h1>
         </div>
+        <?php breadcrumbs(); ?>
       </div>
       <!-- パンくずリスト -->
       <!-- 本文 -->

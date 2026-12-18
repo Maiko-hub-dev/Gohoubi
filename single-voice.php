@@ -4,12 +4,12 @@
        <div class="first-view js-first-view voice-view is-visible">
         <div class="first-view__inner view voice-view__inner">
           <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/beige_sp.webp")); ?>" />
-            <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/beige.webp")); ?>" alt="声を出している男の子" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/webp/voice-fv.webp")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image/webp/voice-fv.webp")); ?>" alt="" />
           </picture>
-          <div class="view__title diving-title voice-title">
-          <h1 class="voice-title__main"><?php the_title(); ?></h1>
         </div>
+        <div class="view__title diving-title voice-title">
+          <h1 class="voice-title__main"><?php the_title(); ?></h1>
         </div>
         <?php breadcrumbs(); ?>
      </div>
@@ -80,9 +80,9 @@
 
             <li class="voice-list">
                 <img
-                src="<?php echo esc_url(get_theme_file_uri('/images/common/hitode-green.png')); ?>"
+                src="<?php echo esc_url(get_theme_file_uri('/image/webp/cattin.webp')); ?>"
                 class="voice-list__logo"
-                alt="ヒトデのアイコン"
+                alt="ねこ"
                 />
                 <a href="<?php echo esc_url(get_category_link($term)); ?>">
                 <?php echo esc_html($term->name); ?>

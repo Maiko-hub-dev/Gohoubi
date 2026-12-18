@@ -536,14 +536,16 @@
   position: absolute;
   bottom: 0;
   left: 10%;
+  height: fit-content;
   transform: translateX(-10%);
 }
 @media screen and (min-width: 768px) {
   .course-title.view__title {
     margin-top: 2.75rem;
     left: 10%;
-    bottom: 0;
-    transform: translate(-10%, 0);
+    bottom: 2rem;
+    height: fit-content;
+    transform: translate(-10%, -2rem);
   }
 }
 .course-title__main {
@@ -554,7 +556,7 @@
     sans-serif;
   text-align: center;
   width: 100%;
-  font-weight: 400;
+  font-weight: 700;
   transition: 2s ease-in;
   background-color: #4b1c11;
   padding: 0.5rem;
@@ -564,6 +566,32 @@
     font-size: 3rem;
     letter-spacing: -0.03em;
     margin-top: 0;
+  }
+}
+/* スマホ：タイトルの幅・位置・文字サイズをcornerに合わせる */
+@media screen and (max-width: 767px) {
+  .course-title.view__title {
+    padding: 0.5rem;
+    background-color: #4b1c11;
+  }
+  .course-title__main {
+    font-size: 1rem;
+    padding: 1rem 1.25rem;
+    text-align: left;
+  }
+}
+/* PC：タイトルの幅・文字サイズをcornerに合わせる */
+@media screen and (min-width: 768px) {
+  .course-title.view__title {
+    max-width: 600px;
+    padding: 0.5rem;
+    background-color: #4b1c11;
+  }
+  .course-title__main {
+    font-size: 2.5rem;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    letter-spacing: normal;
   }
 }
 

@@ -1,6 +1,19 @@
 <?php get_header(); ?>
 
 <main>
+  <div class="first-view js-first-view campaign-view is-visible">
+    <div class="first-view__inner view campaign-view__inner">
+      <picture>
+        <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/webp/campain0.webp")); ?>" />
+        <img src="<?php echo esc_url(get_theme_file_uri("/image/webp/campain0.webp")); ?>" alt="" />
+      </picture>
+    </div>
+    <div class="view__title diving-title campaign-title">
+      <h1 class="campaign-title__main"><?php single_post_title(); ?></h1>
+    </div>
+    <?php breadcrumbs(); ?>
+  </div>
+  <!-- パンくずリスト -->
   <section class="campaign-detail">
     <div class="campaign-detail__inner">
 
@@ -9,9 +22,9 @@
 
           <article id="post-<?php the_ID(); ?>" <?php post_class('campaign-detail__article'); ?>>
 
-            <h1 class="campaign-detail__title">
+            <h2 class="campaign-detail__title">
               <?php the_title(); ?>
-            </h1>
+            </h2>
 
             <?php if (has_post_thumbnail()) : ?>
               <div class="campaign-detail__image">

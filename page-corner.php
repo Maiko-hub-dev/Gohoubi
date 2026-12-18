@@ -4,17 +4,16 @@
     <div class="first-view js-first-view corner-view is-visible">
         <div class="first-view__inner view corner-view__inner">
           <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/webp/blog03.webp")); ?>" />
-            <img src="<?php echo esc_url(get_theme_file_uri("/image/webp/blog03.webp")); ?>" alt="" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image/webp/corner-fv.webp")); ?>" />
+            <img src="<?php echo esc_url(get_theme_file_uri("/image/webp/corner-fv.webp")); ?>" alt="" />
           </picture>
-       
+       </div>
 
         <div class="view__title diving-title corner-title">
             <h1 class="corner-title__main">コーナー紹介</h1>
         </div>
-       </div>
-      </div>
         <?php breadcrumbs(); ?>
+      </div>
    <!-- パンくずリスト -->
       <section class="corner">
         <div class="corner__inner inner inner--corner">
