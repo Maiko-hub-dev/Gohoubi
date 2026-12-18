@@ -23,7 +23,7 @@
   </div>
 
   <div class="campaign-type">
-    <div class="campaign-list__inner inner-datail"></div>
+    <div class="campaign-list__inner inner-detail"></div>
 
     <div class="campaign-type__wrapper">
 
@@ -31,7 +31,7 @@
       <ul class="campaign-type__tablist">
 
         <!-- ALL -->
-        <li class="campaign-list__inner inner-datail">
+        <li class="campaign-list__inner inner-detail">
           <a
             href="<?php echo esc_url(get_post_type_archive_link('campaign')); ?>"
             class="campaign__type-content"

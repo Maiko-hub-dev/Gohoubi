@@ -28,7 +28,7 @@
     </div>
       <?php endif; ?>
     <header class="header js-header">
-      <div class="headeer__inner">
+      <div class="header__inner">
         <div class="header__skelto">
           <a href="<?php echo esc_url( home_url('/') ); ?>" class="header__link">
             <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/treat-meet.webp")); ?>" alt="ごほうびビュッフェ" loading="lazy" />
@@ -82,7 +82,6 @@
           </a>
         </li>
       </ul>
-
       <div class="header__btns">
         <div class="header__menu-btn sp__btn hamberger js-hamberger u-mobile menu">
           <span class="menu__button"></span>

@@ -121,7 +121,7 @@
                 $voice_heading = '';
 
                 // 本文から最初のh4の内容を取得
-                if (preg_match('/<h3\b[^>]*>(.*?)<\/h3>/is', $voice_content, $matches)) {
+                if (preg_match('/<p\b[^>]*>(.*?)<\/p>/is', $voice_content, $matches)) {
                     $voice_heading = trim(wp_strip_all_tags($matches[1]));
                 }
                 ?>

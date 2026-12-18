@@ -13,7 +13,7 @@
         <?php breadcrumbs(); ?>
     </div>
      <div class="blog-type">
-        <div class="blog-list__inner inner-datail">
+        <div class="blog-list__inner inner-detail">
           <div class="blog-type__inner">
             <?php if (have_posts()) : ?>
                  <?php while (have_posts()) : the_post(); ?>

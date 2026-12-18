@@ -81,29 +81,33 @@
                           'alt'   => get_the_title(),     ]);
                       }  ?>
                   </div>
-                    <?php
-                    $campaign_body = apply_filters('the_content', get_the_content());
-                    $campaign_heading = get_the_title(); // 本文に h2 がない過去の投稿用
-                    $heading_pattern = '~<h2(?=\s|>)[^>]*>(.*?)</h2\s*>~is';
+<?php
+$campaign_body    = apply_filters('the_content', get_the_content());
+$campaign_heading = get_the_title();
 
-                    if (preg_match($heading_pattern, $campaign_body, $matches)) {
+                // 本文の最初の h1 をカード見出しに使う。
+                // h1 がない過去の投稿では、従来どおり最初の h2 を使う。
+                foreach (['h1', 'h2'] as $tag) {
+                    $pattern = "~<{$tag}\\b[^>]*>(.*?)</{$tag}\\s*>~is";
+
+                    if (preg_match($pattern, $campaign_body, $matches)) {
                         $heading_text = trim(wp_strip_all_tags($matches[1]));
+                        $campaign_body = preg_replace($pattern, '', $campaign_body, 1);
 
                         if ($heading_text !== '') {
                             $campaign_heading = $heading_text;
+                            break;
                         }
-
-                        // 見出しはカード上部に表示するので、説明文からは取り除く
-                        $campaign_body = preg_replace($heading_pattern, '', $campaign_body, 1);
                     }
+                }
 
-                    // 過去の投稿に残っている h3 も一覧の説明文から取り除く
-                    $campaign_body = preg_replace(
-                        '~<h3(?=\s|>)[^>]*>.*?</h3\s*>~is',
-                        '',
-                        $campaign_body
-                    );
-                    ?>
+                // 過去の投稿に残っている h3 は、一覧の説明文から取り除く。
+                $campaign_body = preg_replace(
+                    '~<h3(?=\s|>)[^>]*>.*?</h3\s*>~is',
+                    '',
+                    $campaign_body
+                );
+                ?>
 
                     <div class="campaign__types--title">
                     <h2 class="campaign__type-subtitle">

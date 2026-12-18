@@ -30,8 +30,9 @@ $course_taxonomies = [
 
       <?php if (have_posts()) : ?>
         <?php while (have_posts()) : the_post(); ?>
-
-          <article id="post-<?php the_ID(); ?>" <?php post_class('course-detail__article'); ?>>
+<a href="<?php the_permalink(); ?>"
+   id="post-<?php the_ID(); ?>"
+   <?php post_class('course-detail__article'); ?>>
    <?php
 $course_price = '';
 $course_body_blocks = [];
@@ -70,11 +71,7 @@ foreach (parse_blocks(get_the_content()) as $block) {
                 ?>
               </div>
             <?php endif; ?>
-
-          
-
-
-          </article>
+            </a>
 
         <?php endwhile; ?>
       <?php endif; ?>

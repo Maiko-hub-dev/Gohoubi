@@ -181,7 +181,7 @@
 }
 .contact__form:not(:first-child),
 .contact__form--flex:not(:first-child) {
-  margin-top: 2.5rem;
+  margin-top: 1rem;
 }
 @media screen and (min-width: 768px) {
   .contact__form:not(:first-child),
@@ -190,7 +190,7 @@
   }
 }
 .contact__form label {
-  min-width: 500px;
+  min-width: 300px;
   display: inline-block;
 }
 @media screen and (min-width: 768px) {
@@ -235,7 +235,7 @@
   width: 100%;
 }
 .contact-list__inner {
-  padding: 3.75rem 0.9375rem;
+  padding: 0rem 0.9375rem 3.75rem;
   position: relative;
 }
 @media screen and (min-width: 768px) {
@@ -261,13 +261,12 @@
   background-image: url(../image/caty.png);
   background-repeat: no-repeat;
   background-position: center;
-  background-size: cover;
+  background-size: contain;
   width: max(4.75rem, 35%);
+  max-width: calc(100% - 2rem);
   aspect-ratio: 437/201;
-  margin-top: 0rem;
   left: 1rem;
   top: 1rem;
-  bottom: 2.5rem;
   pointer-events: none;
 }
 @media screen and (min-width: 768px) {
@@ -277,11 +276,12 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    width: max(12.75rem, 25%);
+    width: max(5.75rem, 15%);
     aspect-ratio: 437/201;
     margin-top: 0rem;
-    left: -5rem;
+    left: -2rem;
     top: -2rem;
+    opacity: 0.6;
     pointer-events: none;
   }
 }
@@ -340,8 +340,9 @@
 .contact__form label span {
   display: inline-block;
   color: #c94800;
-  margin-left: 0.125rem;
-  font-size: 0.375rem;
+  margin-left: 0.25rem;
+  margin-bottom: 0.125rem;
+  font-size: 0.9375rem;
   vertical-align: middle;
 }
 
@@ -391,23 +392,6 @@
   height: 1px;
 }
 
-/* 四角のデザイン */
-.contact-error .contact__form--check .checkbox::before {
-  display: block;
-  content: "";
-  width: 0.875rem;
-  height: 0.875rem;
-  flex-shrink: 0;
-  box-sizing: border-box;
-  border: 1px solid #c7b757;
-}
-
-/* チェックされたとき */
-.contact-error .contact__form--check .checkbox:has(input:checked)::before {
-  background-color: #c7b757;
-  box-shadow: inset 0 0 0 2px #fff;
-}
-
 /* キーボード操作時のフォーカス表示 */
 .contact-error .contact__form--check .checkbox:has(input:focus-visible)::before {
   outline: 2px solid #c7b757;
@@ -419,7 +403,42 @@
   flex-direction: column;
   padding: 0.875rem 0;
 }
+/* チェックマークの位置の基準 */
+.contact-error .contact__form--check .checkbox {
+  position: relative;
+}
 
+/* 四角のデザイン */
+.contact-error .contact__form--check .checkbox::before {
+  content: "";
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid #c7b757;
+}
+
+/* チェックマークのデザイン */
+.contact-error .contact__form--check .checkbox::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.3125rem;
+  width: 0.3125rem;
+  height: 0.5625rem;
+  box-sizing: border-box;
+  border-right: 2px solid #c7b757;
+  border-bottom: 2px solid #c7b757;
+  transform: translateY(-60%) rotate(45deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* チェックされたとき */
+.contact-error .contact__form--check .checkbox:has(input:checked)::after {
+  opacity: 1;
+}
 @media screen and (min-width: 768px) {
   .contact__descriptions {
     flex-direction: row;
@@ -449,7 +468,9 @@
 }
 @media screen and (min-width: 768px) {
   .contact__form--flex p {
-    margin: 1.25rem auto 0;
+    width: initial;
+    max-width: initial;
+    margin: 1.5rem auto 0;
   }
 }
 
@@ -460,25 +481,25 @@
 .contact__form--flex p span {
   display: inline-block;
   color: #c94800;
-  margin-left: 0.125rem;
-  margin-bottom: 0.75rem;
-  font-size: 0.375rem;
+  margin-left: 0.25rem;
+  margin-bottom: 0.125rem;
+  font-size: 0.9375rem;
   vertical-align: middle;
 }
 @media screen and (min-width: 768px) {
   .contact__form--flex p .wpcf7-form-control-wrap {
-    margin-left: 2.5rem;
-    width: 70%;
+    margin-left: 4.125rem;
+    /* width: 70%; */
   }
 }
 .contact__form--flex label {
-  min-width: 500px;
+  min-width: 300px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
 }
 @media screen and (min-width: 768px) {
   .contact__form--flex label {
-    min-width: 220px;
+    min-width: 230px;
   }
 }
 
@@ -539,7 +560,7 @@
   display: block;
   position: absolute;
   right: 1rem;
-  top: 75%;
+  top: 80%;
   background: #c7b757;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform: translate(-50%, -50%);
@@ -583,13 +604,13 @@
 .contact__form--area p label span {
   display: inline-block;
   color: #c94800;
-  margin-left: 0.125rem;
-  margin-bottom: 0.75rem;
-  font-size: 0.375rem;
+  margin-left: 0.25rem;
+  margin-bottom: 0.125rem;
+  font-size: 0.9375rem;
   vertical-align: middle;
 }
 .contact__form--area label {
-  min-width: 500px;
+  min-width: 300px;
   display: inline-block;
 }
 @media screen and (min-width: 768px) {
@@ -637,7 +658,7 @@
   position: absolute;
   display: block;
   top: 4px;
-  left: 5px;
+  left: 4px;
   width: inherit;
   height: 100%;
   border: 1px solid #c7b757;
@@ -645,7 +666,32 @@
 }
 @media screen and (min-width: 768px) {
   .contact__btn-wrap.send__viewmore::before {
+    left: -4px;
+  }
+}
+.common__btn-wrap.error__send.send__viewmore::before {
+  content: "";
+  position: absolute;
+  display: block;
+  top: 4px;
+  left: 5px;
+  width: inherit;
+  height: 100%;
+  border: 1px solid #c7b757;
+  pointer-events: none;
+}
+@media screen and (min-width: 768px) {
+  .common__btn-wrap.error__send.send__viewmore::before {
     left: -1px;
+  }
+}
+.common__btn-wrap.send__viewmore p {
+  width: inherit;
+  margin-left: -2px;
+}
+@media screen and (min-width: 768px) {
+  .common__btn-wrap.send__viewmore p {
+    margin-left: 6px;
   }
 }
 .contact__form--item .contact__error--selectbox p {
@@ -654,23 +700,24 @@
 }
 .common__btn.send__btn {
   margin-top: 2.65rem;
-  padding: 1rem 2.25rem;
+  padding: 0.5rem 2.25rem;
+  justify-content: center;
 }
 
 @media screen and (min-width: 768px) {
   .common__btn.send__btn {
     margin: 0.5rem 0rem 0 -0.5rem;
-    padding: 0.875rem 1.45rem;
+    padding: 0.5rem 1.45rem;
   }
 }
 .contact__form--check {
   display: flex;
   flex-direction: column;
-  margin-top: 1rem;
+  margin-top: 0rem;
 }
 @media screen and (min-width: 768px) {
   .contact__form--check {
-    margin-top: 2.5rem;
+    margin-top: 0.5rem;
   }
 }
 .wpcf7-list-item {
@@ -1062,7 +1109,7 @@
 .contact__form--privacy .privacy-label {
   position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.5rem;
   cursor: pointer;
 }
@@ -1089,6 +1136,11 @@
   margin-top: 0.65em;
   box-sizing: border-box;
   border: 1px solid #c7b757;
+}
+@media screen and (min-width: 768px) {
+  .contact__form--privacy .check-box {
+    margin-top: 0;
+  }
 }
 /* プライバシーポリシーに同意したときに ✓ を表示 */
 .contact__privacy input[type="checkbox"]:checked {
@@ -1148,4 +1200,102 @@
 }
 [data-contact-error] .is-contact-missing {
   background-color: #c9470033;
+}
+
+.contact-error .error-form input[type="text"],
+.contact-error .error-form input[type="email"],
+.contact-error .error-form input[type="tel"] {
+  box-sizing: border-box;
+}
+
+.contact-error .error-form .contact__form--privacy,
+.contact-error .error-form .contact__form--privacy > .contact__form--flex {
+  width: 100%;
+  min-width: 0;
+}
+
+.contact-error .error-form .privacytext {
+  display: block;
+  width: auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-top: 0.5rem;
+}
+@media screen and (min-width: 768px) {
+  .contact-error .error-form .privacytext {
+    margin-top: 0;
+  }
+}
+
+/* お問い合わせエラーページの入力エラーを赤枠にする */
+.contact-error .error-form :is(input, textarea, select, .error-select__trigger).is-contact-missing,
+.contact-error .error-form input.is-contact-missing + .check-box {
+  border-color: #c03;
+}
+/* お問い合わせエラーページの横幅調整 */
+[data-contact-error] {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+[data-contact-error] *,
+[data-contact-error] *::before,
+[data-contact-error] *::after {
+  box-sizing: border-box;
+}
+
+.contact-error-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+/* エラーページ専用の送信ボタン */
+.common__btn.send__btn.error__send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  padding: 1rem 1.45rem;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+/* テキストと矢印を横並び */
+.error__send-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+/* 送信する */
+.error__send-btn .send__btn--text {
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+
+/* 矢印の装飾 */
+.error__send-btn .send__viewmore--after {
+  position: relative;
+  inset: auto;
+  flex-shrink: 0;
+  margin: 0;
+}
+.common__btn.send__btn.error__send-btn {
+  margin-top: 0;
+}
+@media screen and (min-width: 768px) {
+  .common__btn.send__btn.error__send-btn {
+    margin: 0rem 0 0 -0.5rem;
+    padding: 1.125rem 1.45rem;
+  }
+}
+.error__send-inner .send__btn--text.common__btn--txt {
+  top: 0;
 }

@@ -59,6 +59,73 @@ if (
     header('Location: contact_error.html', true, 303);
     exit;
 }
+// デバッグ用（原因特定後に削除）
+header('Content-Type: text/plain; charset=UTF-8');
+
+$errors = [];
+
+if ($name === '') {
+    $errors[] = 'お名前が取得できていません';
+}
+
+if ($email === '') {
+    $errors[] = 'メールアドレスが取得できていません';
+}
+
+if ($tel === '') {
+    $errors[] = '電話番号が取得できていません';
+}
+
+if ($message === '') {
+    $errors[] = 'お問い合わせ内容が取得できていません';
+}
+
+if (count($contents) === 0) {
+    $errors[] = 'お問い合わせ項目が取得できていません';
+}
+
+if ($privacy !== 'on') {
+    $errors[] = 'プライバシーポリシーの値が一致しません';
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = 'メールアドレスの形式が不正です';
+}
+
+if (!in_array($category, [
+    '',
+    'pointcard',
+    'anniversary',
+    'birthday'
+], true)) {
+    $errors[] = 'キャンペーンの値が一致しません';
+}
+
+if (
+    mb_strlen($name) > 100 ||
+    mb_strlen($email) > 254 ||
+    mb_strlen($tel) > 30 ||
+    mb_strlen($message) > 5000
+) {
+    $errors[] = '文字数の上限を超えています';
+}
+
+if (
+    preg_match('/[\r\n]/', $name) ||
+    preg_match('/[\r\n]/', $email) ||
+    preg_match('/[\r\n]/', $tel)
+) {
+    $errors[] = '入力項目に不正な改行があります';
+}
+
+if (!empty($errors)) {
+    echo "【エラー項目】\n\n";
+    echo implode("\n", $errors);
+} else {
+    echo 'すべての入力チェックを通過しました';
+}
+
+exit;
 
 // ========================================
 // ④ メールアドレスの形式チェック

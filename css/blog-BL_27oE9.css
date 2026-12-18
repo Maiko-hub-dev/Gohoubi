@@ -1052,45 +1052,6 @@ body.is-loaded .sp-nav {
   color: #c7b757;
 }
 
-@media screen and (min-width: 768px) {
-  .courner__container {
-    padding: 0;
-  }
-}
-.courner__wrapper {
-  margin-top: 1.5rem;
-  position: relative;
-}
-.courner__head {
-  display: flex;
-  justify-content: center;
-  flex-direction: column-reverse;
-  align-items: flex-end;
-  position: relative;
-}
-.courner__title.common-title {
-  position: relative;
-  padding: 0 0.25rem;
-  font-size: 2rem;
-  font-weight: 300;
-  width: 100%;
-  letter-spacing: 0.025em;
-}
-@media screen and (min-width: 768px) {
-  .courner__title.common-title {
-    text-align: center;
-    left: 50%;
-    transform: translate(-50%);
-    letter-spacing: 0.02em;
-    padding: 0 0.25em 0 0.15em;
-    font-size: 2.5rem;
-    margin-top: -0.5rem;
-  }
-}
-.courner__content {
-  position: relative;
-  padding-top: 1.65rem;
-}
 
 .blog {
   width: 100%;

@@ -14,7 +14,7 @@
      </div>
    <!-- パンくずリスト -->
       <div class="voice-type">
-        <div class="voice-list__inner inner-datail">
+        <div class="voice-list__inner inner-detail">
           
        
       </div>

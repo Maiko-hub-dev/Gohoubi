@@ -14,7 +14,7 @@
         <?php breadcrumbs(); ?>
      </div>
      <div class="voice-type">
-        <div class="voice-list__inner inner-datail">
+        <div class="voice-list__inner inner-detail">
           <div class="voice-type__inner">
             <?php if (have_posts()) : ?>
                  <?php while (have_posts()) : the_post(); ?>

@@ -1,9 +1,9 @@
 <?php get_header(); ?>
-<main>
+<main class="contact-error-page">
     <div class="first-view js-first-view contact-view is-visible">
         <div class="first-view__inner view contact-view__inner">
             <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/fv_contact_sp.webp")); ?>" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/fv_contact.webp")); ?>" />
             <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/fv_contact.webp")); ?>" alt="" />
           </picture>
         </div>
@@ -18,7 +18,7 @@
       <!-- 本文 -->
     <div data-contact-error>
    
-      <div class="contact-list__inner inner-datail">
+      <div class="contact-list__inner inner-detail">
           <div class="contact__types-illust"></div>
           <div class="contact-type__neccesary neccesary">
               <p class="neccesary__text"><span>※</span>必須項目が入力されていません。<br class="u-mobile" /><span class="contact-type__space"></span>入力してください。</p>
@@ -125,10 +125,12 @@
                 </div>
 
                 <!-- ボタン -->
-                <div class="common__btn-wrap send__viewmore">
-                  <a href="" class="send__btn common__btn send__viewmore-btn">
-                    <span class="send__btn--text common__btn--txt">send</span>
-                    <span class="common__btn--arrow"></span>
+                <div class="common__btn-wrap send__viewmore error__send">
+                  <a href="" class="send__btn common__btn send__viewmore-btn error__send-btn">
+                    <p class="error__send-inner">
+                    <span class="send__btn--text common__btn--txt">送信する</span>
+                    <span class="common__btn--arrow send__viewmore--after"></span>
+                    </p>
                   </a>
                 </div>
               </div>

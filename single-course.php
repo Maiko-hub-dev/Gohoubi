@@ -13,7 +13,7 @@
         <?php breadcrumbs(); ?>
     </div>
      <div class="course-type">
-        <div class="course-list__inner inner-datail">
+        <div class="course-list__inner inner-detail">
           <div class="course-type__inner">
             <?php if (have_posts()) : ?>
                  <?php while (have_posts()) : the_post(); ?>

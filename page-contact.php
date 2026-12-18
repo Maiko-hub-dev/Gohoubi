@@ -3,7 +3,7 @@
          <div class="first-view js-first-view contact-view is-visible">
         <div class="first-view__inner view contact-view__inner">
           <picture>
-            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/fv_contact_sp.webp")); ?>" />
+            <source media="(max-width: 767px)" srcset="<?php echo esc_url(get_theme_file_uri("/image-webp/fv_contact.webp")); ?>" />
             <img src="<?php echo esc_url(get_theme_file_uri("/image-webp/fv_contact.webp")); ?>" alt="" />
           </picture>
         </div>
