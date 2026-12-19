@@ -440,3 +440,35 @@ function buffe_register_voice_category() {
     );
 }
 add_action('init', 'buffe_register_voice_category');
+
+/**
+ * 口コミの「年齢」を取得する
+ * ACF「口コミフィールド」の中から、ラベルが「年齢」のフィールドの値を返す。
+ * （フィールド名を変えても動くよう、ラベルで探す）
+ * 見つからない場合は、カスタムフィールド voice_age の値を返す。
+ */
+function buffe_get_voice_age($post_id = null)
+{
+    $post_id = $post_id ?: get_the_ID();
+
+    if (function_exists('get_field_objects')) {
+        $fields = get_field_objects($post_id);
+
+        if (!empty($fields)) {
+            foreach ($fields as $field) {
+                if (isset($field['label']) && trim($field['label']) === '年齢') {
+                    $value = $field['value'];
+
+                    // 選択肢フィールド（ラベルと値の両方を返す設定）の場合
+                    if (is_array($value)) {
+                        $value = $value['label'] ?? implode(' ', array_filter($value, 'is_scalar'));
+                    }
+
+                    return is_scalar($value) ? trim((string) $value) : '';
+                }
+            }
+        }
+    }
+
+    return trim((string) get_post_meta($post_id, 'voice_age', true));
+}

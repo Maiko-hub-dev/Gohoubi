@@ -37,7 +37,10 @@
              <a href="<?php the_permalink(); ?>" class="voice-type__card">
                   <div class="voice__type--titles">
                     <div class="voice__type--heading voice__active">
-                      <p class="voice__type--age">20代(女性)</p>
+                      <?php $voice_age = buffe_get_voice_age(); ?>
+                      <?php if ($voice_age !== '') : ?>
+                        <p class="voice__type--age"><?php echo esc_html($voice_age); ?></p>
+                      <?php endif; ?>
                       <?php $voice_terms = get_the_terms(get_the_ID(), 'voice_category'); ?>
 
                       <?php if (!empty($voice_terms) && !is_wp_error($voice_terms)) : ?>
@@ -47,7 +50,7 @@
                       <?php endif; ?>
                     </div>
                     <!-- ヘディングの横並び -->
-                    <p class="voice__card-title voice__card-title-next">ここにタイトルが入ります。ここにタイトル</p>
+                    <h2 class="voice__card-title voice__card-title-next"><?php the_title(); ?></h2>
                     <!-- ここまでヘディングの左側 -->
                   </div>
                   <div class="voice-types__image">

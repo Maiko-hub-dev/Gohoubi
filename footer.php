@@ -31,9 +31,9 @@ $blog_url = $posts_page_id
       class="footer__link footer__link-title"
     >
       <img
-        src="<?php echo esc_url(get_theme_file_uri('/images/common/hitode.png')); ?>"
+        src="<?php echo esc_url(get_theme_file_uri('/image/webp/white-cat.webp')); ?>"
         class="footer__logo"
-        alt="ヒトデのアイコン"
+        alt="ネコ"
       />
       <span class="footer__link-main footer__link-main-main">
         キャンペーン
@@ -80,9 +80,9 @@ $blog_url = $posts_page_id
       class="footer__link footer__link-title"
     >
       <img
-        src="<?php echo esc_url(get_theme_file_uri('/images/common/hitode.png')); ?>"
+        src="<?php echo esc_url(get_theme_file_uri('/image/webp/white-cat.webp')); ?>"
         class="footer__logo"
-        alt="ヒトデのアイコン"
+        alt="ネコ"
       />
       <span class="footer__link-main footer__link-main-main">
         お客様の声

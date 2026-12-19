@@ -2683,3 +2683,21 @@ a {
     font-size: 2.5rem;
   }
 }
+
+/* サイドバー人気記事：タイトルが長い記事でも画像が縮まないよう固定 */
+.aside__article > a:first-child {
+  flex-shrink: 0;
+}
+.aside__article > a:first-child img {
+  display: block;
+  width: 121px;
+  height: 90px;
+  aspect-ratio: 121 / 90;
+  object-fit: cover;
+}
+
+/* ファーストビューのタイトルを中央揃えに統一 */
+.voice-title__main,
+.first-view .voice-title__main {
+  text-align: center;
+}

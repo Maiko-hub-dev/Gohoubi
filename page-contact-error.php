@@ -16,7 +16,53 @@
       <!-- パンくずリスト -->
        
       <!-- 本文 -->
-    <div data-contact-error>
+    <?php
+    // お問い合わせページと同じ Contact Form 7 のフォーム（id="a9ecf88"）で送信する
+    $cf7_form = null;
+    if (function_exists('wpcf7_get_contact_form_by_hash')) {
+      $cf7_form = wpcf7_get_contact_form_by_hash('a9ecf88');
+    }
+    if (!$cf7_form && function_exists('wpcf7_contact_form')) {
+      $cf7_posts = get_posts([
+        'post_type'      => 'wpcf7_contact_form',
+        'title'          => 'お問い合わせ',
+        'posts_per_page' => 1,
+        'fields'         => 'ids',
+      ]);
+      if ($cf7_posts) {
+        $cf7_form = wpcf7_contact_form($cf7_posts[0]);
+      }
+    }
+    $cf7_id = $cf7_form ? (int) $cf7_form->id() : 0;
+
+    // Contact Form 7 の項目（名前・種類・選択肢）を JS に渡し、送信時に項目名をそろえる
+    $cf7_fields = [];
+    if ($cf7_form) {
+      foreach ($cf7_form->scan_form_tags() as $tag) {
+        if (empty($tag->name)) {
+          continue;
+        }
+        $cf7_fields[] = [
+          'name'     => $tag->name,
+          'basetype' => $tag->basetype,
+          'required' => $tag->is_required(),
+          'multiple' => $tag->basetype === 'checkbox' || $tag->has_option('multiple'),
+          'values'   => array_values((array) $tag->values),
+        ];
+      }
+    }
+    ?>
+    <div
+      data-contact-error
+      data-cf7-id="<?php echo esc_attr($cf7_id); ?>"
+      data-cf7-endpoint="<?php echo esc_url(rest_url('contact-form-7/v1/contact-forms/' . $cf7_id . '/feedback')); ?>"
+      data-cf7-unit-tag="<?php echo esc_attr('wpcf7-f' . $cf7_id . '-p' . get_the_ID() . '-o1'); ?>"
+      data-cf7-version="<?php echo esc_attr(defined('WPCF7_VERSION') ? WPCF7_VERSION : ''); ?>"
+      data-cf7-locale="<?php echo esc_attr(get_locale()); ?>"
+      data-container-post="<?php echo esc_attr(get_the_ID()); ?>"
+      data-cf7-fields="<?php echo esc_attr(wp_json_encode($cf7_fields)); ?>"
+      data-thanks-url="<?php echo esc_url(home_url('/contact-thanks/')); ?>"
+    >
    
       <div class="contact-list__inner inner-detail">
           <div class="contact__types-illust"></div>
@@ -84,13 +130,13 @@
                       <button type="button" data-value="">
                         商品カテゴリを選択してください
                       </button>
-                      <button type="button" data-value="diving">
+                      <button type="button" data-value="周年記念について">
                         周年記念について
                       </button>
-                      <button type="button" data-value="bath">
+                      <button type="button" data-value="ポイントカードについて">
                         ポイントカードについて
                       </button>
-                      <button type="button" data-value="kitchen">
+                      <button type="button" data-value="誕生日祝いについて">
                         誕生日祝いについて
                       </button>
                     </div>
@@ -124,9 +170,12 @@
                   </div>
                 </div>
 
+                <!-- 送信結果のメッセージ -->
+                <p class="contact-error__status" data-contact-error-status role="alert" hidden></p>
+
                 <!-- ボタン -->
                 <div class="common__btn-wrap send__viewmore error__send">
-                  <a href="" class="send__btn common__btn send__viewmore-btn error__send-btn">
+                  <a href="#" role="button" class="send__btn common__btn send__viewmore-btn error__send-btn" data-contact-error-submit>
                     <p class="error__send-inner">
                     <span class="send__btn--text common__btn--txt">送信する</span>
                     <span class="common__btn--arrow send__viewmore--after"></span>

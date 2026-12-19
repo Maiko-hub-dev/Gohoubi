@@ -188,8 +188,10 @@
 }
 
 /* 個別記事ようCSS */
+/* ===== コース一覧：1コース＝1カードでグループ化 ===== */
 .course-detail {
   padding: 3.75rem 0;
+  background: #fbf6f0;
 }
 
 .course-detail__inner {
@@ -198,80 +200,155 @@
   margin-inline: auto;
   padding-inline: 20px;
   box-sizing: border-box;
-}
-.course-detail__titles {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.course-detail__title {
-  margin: 0 0.5rem 1.5rem;
-  color: #4b1c11;
-  font-size: 1.5rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+  flex-direction: column;
+  gap: 2rem;
 }
 
+.course-detail__lead {
+  margin: 0 0 0.5rem;
+  color: #6b5549;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* カード本体 */
+.course-detail__article {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #eadbcf;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(120, 70, 40, 0.06);
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+@media (any-hover: hover) {
+  .course-detail__article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(120, 70, 40, 0.14);
+  }
+}
+.course-detail__article:focus-visible {
+  outline: 3px solid #a0583a;
+  outline-offset: 4px;
+}
+
+/* 写真 */
 .course-detail__image {
-  margin-bottom: 2rem;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  background: #f1e4da;
 }
-
 .course-detail__img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* テキスト側 */
+.course-detail__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem 1.75rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.course-detail__number {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #a0583a;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+/* コース名と価格を1行に、下に点線で区切り */
+.course-detail__titles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #dcc6b6;
+}
+.course-detail__title {
+  margin: 0;
+  color: #4b1c11;
+  font-size: 1.375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.course-detail__titles .course__txt-content {
+  margin: 0;
+  color: #a0583a;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .course-detail__content {
   color: #4b1c11;
-  line-height: 1.8;
+  font-size: 0.9375rem;
+  line-height: 1.9;
   overflow-wrap: anywhere;
-  padding: 0.5rem;
 }
-
+.course-detail__content > *:first-child {
+  margin-top: 0;
+}
+.course-detail__content > *:last-child {
+  margin-bottom: 0;
+}
 .course-detail__content h3.wp-block-heading {
   display: none;
-}
-@media screen and (min-width: 768px) {
-  .course-detail__content {
-    padding: 0.75rem;
-  }
-}
-.course-detail__content .wp-block-heading {
-  text-align: right;
 }
 .course-detail__content img {
   max-width: 100%;
   height: auto;
 }
 
-.course-detail__article {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  padding: 1rem 0rem 0.75rem;
-  transition: opacity 0.3s;
-
-  @media (any-hover: hover) {
-    &:hover {
-      opacity: 0.7;
-    }
-  }
-}
-.course-detail__article:not(:first-child) {
-  margin-top: 1.5rem;
-}
-
-
 @media screen and (min-width: 768px) {
   .course-detail {
-    padding: 5rem 0;
+    padding: 5rem 0 6rem;
   }
-
   .course-detail__inner {
-    max-width: 840px;
+    max-width: 1040px;
+    padding-inline: 24px;
+    gap: 2.5rem;
+  }
+  .course-detail__article {
+    flex-direction: row;
+  }
+  .course-detail__image {
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    min-height: 340px;
+  }
+  .course-detail__body {
+    flex: 1.15 1 0;
+    padding: 2.25rem 2.5rem;
+    gap: 1.125rem;
+  }
+  .course-detail__title {
+    font-size: 1.75rem;
+  }
+  .course-detail__titles .course__txt-content {
+    font-size: 2rem;
   }
 }
+
 .course__txt-content {
   display: inline-block;
   margin-right: 0.5rem;
@@ -292,8 +369,10 @@
 }
 @media screen and (min-width: 768px) {
   .course-type .sidebar.common-sidebar {
+    background-color: #ffffff;
+    border-radius: 16px;
     width: min(40%, 400px);
-    padding: 2.65rem 0 0 0.45rem;
+    padding: 1.65rem 0.5rem 0.45rem;
   }
 }
 .course-type__inner {
@@ -373,6 +452,28 @@
 .sidebar__title {
   display: flex;
   align-items: center;
+}
+.aside__article ul {
+  margin-left: 1.125rem;
+}
+.aside__article li {
+  display: block;
+  color: #0d2936;
+  font-family:
+    Noto Sans JP,
+    sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.1875;
+  letter-spacing: 0.024em;
+}
+.aside__article li > time {
+  color: #0d2936;
+  font-family: Lato, sans-serif;
+  font-weight: 300;
+  display: inline-block;
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 .sidebar__title img {
   display: block;
@@ -603,7 +704,6 @@
   }
 }
 
-
 .contents__inner {
   padding: 3.25rem 0 1.5rem;
 }
@@ -719,6 +819,7 @@
   width: 121px;
   height: 90px;
   object-fit: cover;
+  aspect-ratio: 121 /90;
 }
 
 .course-type__description {
@@ -952,4 +1053,176 @@
 }
 .archive__posts a:hover {
   text-decoration: underline;
+}
+
+/* =========================================================
+   コース個別ページ（single-course.php）
+   ========================================================= */
+.single-course .course-type {
+  padding: 1rem 0.45rem;
+  background-color: #fce8bf;
+}
+
+.course-single {
+  position: relative;
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 1.25rem 1.25rem 2.5rem;
+  color: #000;
+  font-family: "Noto Sans JP", sans-serif;
+}
+@media screen and (min-width: 768px) {
+  .course-single {
+    padding: 1rem 1.75rem 6rem;
+  }
+}
+
+/* COURSEタグ */
+.course-single__tag {
+  display: inline-block;
+  padding: 0.0625rem 0.375rem;
+  background-color: #fce8bf;
+  border-radius: 0.25rem;
+  font-family:
+    Noto Sans JP,
+    sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+/* タイトル（H2） */
+.course-single__title {
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+@media screen and (min-width: 768px) {
+  .course-single__title {
+    font-size: 1.75rem;
+  }
+}
+
+/* リード文（抜粋） */
+.course-single__lead {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* アイキャッチ */
+.course-single__image {
+  margin-top: 1.5rem;
+}
+.course-single__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 260 / 198;
+  object-fit: cover;
+}
+@media screen and (min-width: 768px) {
+  .course-single__image {
+    padding-left: 0.375rem;
+    width: 90%;
+  }
+}
+
+/* 料金・利用時間 */
+.course-single__info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0.875rem;
+  background-color: #fce8bf;
+  border-radius: 0.625rem;
+}
+.course-single__info-label {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+.course-single__info-value {
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.course-single__price {
+  color: #7a5a1e;
+  font-size: 1.125rem;
+}
+.course-single__price-note {
+  color: #000;
+  font-size: 0.75rem;
+}
+
+/* コースの楽しみ方 */
+.course-single__section {
+  margin-top: 1.25rem;
+}
+.course-single__section-title {
+  padding: 0 0.125rem 0.75rem;
+  border-bottom: 2px solid #fce8bf;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.course-single__content {
+  margin-top: 1.25rem;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.course-single__content > * + * {
+  margin-top: 1em;
+}
+.course-single__content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ページネーション：前後の記事がない側は薄く表示 */
+.course-single .course__contents--jump.course-type__page {
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.course-single .page-links {
+  border-color: #fce8bf;
+}
+.course-single .pagination .prev::before,
+.course-single .pagination .next::before {
+  border-color: #fce8bf;
+}
+.course-single .page-links:hover {
+  background-color: #fce8bf;
+}
+.course-single .pagination .page-links:hover::before {
+  border-color: #fff;
+}
+.course-single .page-links.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* サイドバー人気記事：タイトルが長い記事でも画像が縮まないよう固定 */
+.aside__article > a:first-child {
+  flex-shrink: 0;
+}
+.aside__article > a:first-child img {
+  display: block;
+  width: 121px;
+  height: 90px;
+  aspect-ratio: 121 / 90;
+  object-fit: cover;
+}
+
+/* ファーストビューのタイトルを中央揃えに統一 */
+.course-title__main,
+.first-view .course-title__main {
+  text-align: center;
 }

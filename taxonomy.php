@@ -6,10 +6,10 @@
       <picture>
         <source
           media="(max-width: 767px)"
-          srcset="<?php echo esc_url(get_theme_file_uri('/image-webp/campaign00.webp')); ?>"
+          srcset="<?php echo esc_url(get_theme_file_uri('/image/webp/campain0.webp')); ?>"
         />
         <img
-          src="<?php echo esc_url(get_theme_file_uri('/images-webp/campaign00.webp')); ?>"
+          src="<?php echo esc_url(get_theme_file_uri('/images/webp/campain0.webp')); ?>"
           alt="キャンペーン"
         />
       </picture>

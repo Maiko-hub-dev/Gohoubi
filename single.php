@@ -52,9 +52,9 @@
             <?php foreach ($categories as $category) : ?>
             <li class="blog-list">
                 <img
-                src="<?php echo esc_url(get_theme_file_uri('/images/common/hitode-green.png')); ?>"
+                src="<?php echo esc_url(get_theme_file_uri('/image-webp/cat.webp')); ?>"
                 class="blog-list__logo"
-                alt="ヒトデのアイコン"
+                alt="ねこ"
                 />
                 <a href="<?php echo esc_url(get_category_link($category->term_id)); ?>">
                 <?php echo esc_html($category->name); ?>

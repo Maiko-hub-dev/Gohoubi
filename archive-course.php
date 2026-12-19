@@ -1,13 +1,7 @@
 <?php get_header(); ?>
 
 <main>
-<?php
-$course_taxonomies = [
-    'sweets'  => 'スイーツコース',
-    'koria'   => '韓国グルメ',
-    'premium' => 'プレミアムコース',
-];
-?>
+
     <div class="first-view js-first-view course-view is-visible">
         <div class="first-view__inner view course-view__inner">
             <picture>
@@ -23,10 +17,17 @@ $course_taxonomies = [
         <?php breadcrumbs(); ?>
     </div>
    <!-- パンくずリスト -->
-
+<?php
+$course_taxonomies = [
+    'sweets'  => 'スイーツコース',
+    'koria'   => '韓国グルメ',
+    'premium' => 'プレミアムコース',
+];
+?>
     <!-- もう一つのhtml -->
     <section class="course-detail">
     <div class="course-detail__inner">
+      <p class="course-detail__lead">気分や好みに合わせて選べる、3つの食べ放題コースをご用意しています。</p>
 
       <?php if (have_posts()) : ?>
         <?php while (have_posts()) : the_post(); ?>
@@ -54,24 +55,25 @@ foreach (parse_blocks(get_the_content()) as $block) {
 }
 ?>
 
-<div class="course-detail__titles">
+<?php if (has_post_thumbnail()) : ?>
+  <div class="course-detail__image">
+    <?php the_post_thumbnail('full', ['class' => 'course-detail__img']); ?>
+  </div>
+<?php endif; ?>
+
+<div class="course-detail__body">
+  <p class="course-detail__number">COURSE <?php echo esc_html(sprintf('%02d', $wp_query->current_post + 1)); ?></p>
+
+  <div class="course-detail__titles">
     <h2 class="course-detail__title"><?php the_title(); ?></h2>
     <?php echo $course_price; ?>
-</div>
+  </div>
 
-<div class="course-detail__content">
+  <div class="course-detail__content">
     <?php echo apply_filters('the_content', serialize_blocks($course_body_blocks)); ?>
+  </div>
 </div>
-            <?php if (has_post_thumbnail()) : ?>
-              <div class="course-detail__image">
-                <?php
-                the_post_thumbnail('full', [
-                  'class' => 'course-detail__img',
-                ]);
-                ?>
-              </div>
-            <?php endif; ?>
-            </a>
+</a>
 
         <?php endwhile; ?>
       <?php endif; ?>

@@ -1547,14 +1547,46 @@ body.is-loaded .sp-nav {
     padding: 0.75rem 5.4375rem 0;
   }
 }
+/* 見出しはflexの通常の流れで並べる（タイトル→サブタイトルの順に表示） */
+.corner__head {
+  display: flex;
+  flex-direction: column-reverse;
+}
+@media screen and (min-width: 768px) {
+  .corner__head {
+    padding-top: 2.25rem;
+  }
+}
 .corner__title.common-title {
-  position: relative;
+  /* .common-title の absolute 配置を打ち消して通常の流れに戻す */
+  position: static;
+  transform: none;
+  padding: 0 0.25rem;
+  font-weight: 300;
+  letter-spacing: 0.025em;
 }
 @media screen and (min-width: 768px) {
   .corner__title.common-title {
-    top: 2.75rem;
+    letter-spacing: 0.02em;
+    padding: 0 0.25em 0 0;
+  }
+}
+.corner__subtitle {
+  font-family:
+    Noto Sans JP,
+    sans-serif;
+  color: #4b1c11;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  margin-top: 0.1875rem;
+  padding: 0 0.125rem;
+}
+@media screen and (min-width: 768px) {
+  .corner__subtitle {
+    letter-spacing: normal;
     padding-left: 0;
-    margin-left: -0.25rem;
+    margin-top: 0.5625rem;
   }
 }
 
@@ -3432,8 +3464,6 @@ body.is-loaded .sp-nav {
 }
 @media screen and (min-width: 768px) {
   .contact__descriptions {
-    flex-direction: row;
-    justify-content: space-between;
     padding: 1.5rem 0;
   }
 }
@@ -3495,7 +3525,7 @@ body.is-loaded .sp-nav {
 }
 @media screen and (min-width: 768px) {
   .contact__content {
-    margin-top: 0rem;
+    margin: 0 auto;
     width: 60%;
   }
 }
@@ -3509,10 +3539,10 @@ body.is-loaded .sp-nav {
 }
 @media screen and (min-width: 768px) {
   .contact__map {
-    width: 60%;
-    margin: 0 0 0 1.125rem;
+    margin: 1rem 0 0 1.125rem;
     box-shadow: none;
-    aspect-ratio: 273/148;
+    aspect-ratio: 1;
+    max-width: 100%;
   }
 }
 .contact__map iframe {
@@ -3523,7 +3553,7 @@ body.is-loaded .sp-nav {
 }
 @media screen and (min-width: 768px) {
   .contact__map iframe {
-    aspect-ratio: 273/148;
+    aspect-ratio: inherit;
   }
 }
 .contact__btns {
@@ -3531,9 +3561,9 @@ body.is-loaded .sp-nav {
 }
 @media screen and (min-width: 768px) {
   .contact__btns {
-    aspect-ratio: 477/295;
+    aspect-ratio: 1 / 1.45;
     margin-top: 0;
-    width: 45%;
+    width: 50%;
     margin-left: 2.125rem;
     padding: 1.5rem 0 0;
   }
@@ -3563,7 +3593,10 @@ body.is-loaded .sp-nav {
 @media screen and (min-width: 768px) {
   .contact__btns--wrapper {
     border-left: 1px solid #c7b757;
-    aspect-ratio: 477/255;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aspect-ratio: inherit;
   }
 }
 
@@ -3620,7 +3653,7 @@ body.is-loaded .sp-nav {
 }
 @media screen and (min-width: 768px) {
   .common__btn.contact__btn {
-    margin: 2.5rem 0.5rem 0 -0.5rem;
+    margin: 0rem 0.5rem 0 -0.5rem;
     padding: 0.875rem 2.45rem;
   }
 }

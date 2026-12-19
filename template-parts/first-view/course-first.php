@@ -2,7 +2,7 @@
 $slug = get_post_field('post_name', get_queried_object_id());
 
 if ($slug === 'sweets') {
-    $image_pc = '/image/choco.jpg';
+    $image_pc = '/image/webp/choco.webp';
     $image_sp = '/image/webp/choco.webp';
 
 } elseif ($slug === 'premium') {
@@ -14,8 +14,8 @@ if ($slug === 'sweets') {
     $image_sp = '/image/webp/koria-fv.webp';
 
 } else {
-    $image_pc = '/images/common/NpImage.jpg';
-    $image_sp = '/images/common/NpImage.jpg';
+    $image_pc = '/images/common/NoImage.jpg';
+    $image_sp = '/images/common/NoImage.jpg';
 }
 ?>
 
@@ -35,4 +35,5 @@ if ($slug === 'sweets') {
   <div class="view__title diving-title course-title">
     <h1 class="course-title__main"><?php the_title(); ?></h1>
   </div>
+  <?php breadcrumbs(); ?>
 </div>
